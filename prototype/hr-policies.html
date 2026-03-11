@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HR &amp; Policies — Axiom Tech Intranet</title>
+  <link rel="stylesheet" href="_styles.css" />
+  <style>
+    /* Policy library */
+    .policy-category-tabs {
+      display: flex; gap: 4px; margin-bottom: 16px; flex-wrap: wrap;
+    }
+    .pcat-tab {
+      padding: 6px 14px;
+      border-radius: 100px;
+      font-size: 12px; font-weight: 500;
+      border: 1px solid #E2E8F0;
+      color: #64748B;
+      background: #fff; cursor: pointer;
+      transition: all 0.15s;
+    }
+    .pcat-tab.active { background: #0F172A; color: #fff; border-color: #0F172A; }
+    .pcat-tab:hover:not(.active) { background: #F1F5F9; }
+
+    .policy-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 32px; }
+    .policy-card {
+      background: #fff;
+      border: 1px solid #E2E8F0;
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+      transition: box-shadow 0.15s;
+      display: flex; flex-direction: column;
+    }
+    .policy-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+    .policy-card-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 10px; }
+    .policy-title { font-size: 13px; font-weight: 700; color: #0F172A; margin: 6px 0 4px; line-height: 1.3; }
+    .policy-meta { font-size: 11px; color: #94A3B8; flex: 1; }
+    .policy-card-footer { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 12px; }
+
+    /* Section divider */
+    .section-divider-large {
+      text-align: center;
+      margin: 40px 0 28px;
+      position: relative;
+    }
+    .section-divider-large::before {
+      content: '';
+      position: absolute; top: 50%; left: 0; right: 0;
+      height: 1px; background: #E2E8F0;
+    }
+    .section-divider-large span {
+      position: relative; background: #F1F5F9;
+      padding: 0 16px;
+      font-size: 13px; font-weight: 600; color: #64748B;
+    }
+
+    /* Policy document */
+    .policy-doc-layout { display: grid; grid-template-columns: 1fr 260px; gap: 24px; }
+    .policy-header { margin-bottom: 20px; }
+    .policy-doc-title { font-size: 22px; font-weight: 700; margin-bottom: 10px; }
+    .policy-doc-meta {
+      display: flex; flex-wrap: wrap; gap: 12px;
+      padding: 10px 0; border-top: 1px solid #E2E8F0; border-bottom: 1px solid #E2E8F0;
+      font-size: 12px; color: #64748B; margin-bottom: 16px;
+    }
+    .policy-body { font-size: 13px; line-height: 1.7; color: #0F172A; }
+    .policy-body h2 { font-size: 16px; font-weight: 700; margin: 24px 0 10px; padding-top: 10px; border-top: 1px solid #E2E8F0; }
+    .policy-body h2:first-child { margin-top: 0; border-top: none; }
+    .policy-body p { margin-bottom: 12px; }
+    .policy-body ul, .policy-body ol { padding-left: 22px; margin-bottom: 12px; }
+    .policy-body li { margin-bottom: 5px; }
+    .policy-body code { background: #F1F5F9; padding: 1px 5px; border-radius: 3px; font-size:12px; font-family: monospace; }
+
+    /* Data classification table */
+    .class-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 8px; }
+    .class-table th { background: #F1F5F9; padding: 6px 10px; text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: #94A3B8; border: 1px solid #E2E8F0; }
+    .class-table td { padding: 8px 10px; border: 1px solid #E2E8F0; vertical-align: top; }
+
+    /* Version history (collapsed) */
+    .version-history { margin-top: 24px; }
+    .vh-toggle { width: 100%; text-align: left; padding: 10px 14px; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; }
+    .vh-content { display: none; border: 1px solid #E2E8F0; border-top: none; border-radius: 0 0 8px 8px; }
+    .vh-content.open { display: block; }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════ STATE A: POLICY LIBRARY ═══════════════ -->
+
+  <div class="page-header">
+    <div class="page-title">HR &amp; Policies</div>
+    <div class="page-subtitle">Self-service policies, forms, and HR information for all Axiom employees</div>
+  </div>
+
+  <!-- Search bar -->
+  <div style="position:relative;max-width:560px;margin-bottom:16px;">
+    <span style="position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:16px;color:#94A3B8;pointer-events:none;">🔍</span>
+    <input type="text" class="form-input" style="padding-left:38px;height:42px;font-size:14px;" placeholder="Search policies, forms, and HR information..." />
+  </div>
+
+  <!-- Category tabs -->
+  <div class="policy-category-tabs">
+    <button class="pcat-tab active">All policies</button>
+    <button class="pcat-tab">Employment</button>
+    <button class="pcat-tab">IT &amp; Security</button>
+    <button class="pcat-tab">Health &amp; Safety</button>
+    <button class="pcat-tab">Benefits</button>
+    <button class="pcat-tab">Leave</button>
+    <button class="pcat-tab">Finance</button>
+  </div>
+
+  <!-- Policy grid -->
+  <div class="policy-grid">
+
+    <!-- Policy 1 -->
+    <div class="policy-card" style="border-top:3px solid #EF4444;">
+      <div class="policy-card-header">
+        <span class="badge badge-red">IT &amp; Security</span>
+        <span class="badge badge-amber" style="font-size:10px;">⚠ Action required</span>
+      </div>
+      <div class="policy-title">Information Security Policy</div>
+      <div class="policy-meta">
+        <div>Effective: 1 March 2025</div>
+        <div>Version: v4.1</div>
+      </div>
+      <div class="policy-card-footer">
+        <span style="font-size:11px;color:#F59E0B;">⚠ Acknowledge by 30 Mar</span>
+        <a href="#policy-doc" class="btn btn-primary btn-sm" onclick="document.getElementById('policy-doc').scrollIntoView({behavior:'smooth'});return false;">View policy →</a>
+      </div>
+    </div>
+
+    <!-- Policy 2 -->
+    <div class="policy-card" style="border-top:3px solid #2563EB;">
+      <div class="policy-card-header">
+        <span class="badge badge-blue">Employment</span>
+        <span class="badge badge-green" style="font-size:10px;">✓ Acknowledged</span>
+      </div>
+      <div class="policy-title">Flexible Working &amp; Remote Work Policy</div>
+      <div class="policy-meta">
+        <div>Effective: 1 January 2025</div>
+        <div>Version: v2.3</div>
+      </div>
+      <div class="policy-card-footer">
+        <span style="font-size:11px;color:#10B981;">✓ Acknowledged 5 Jan</span>
+        <a href="#" class="btn btn-secondary btn-sm">View policy</a>
+      </div>
+    </div>
+
+    <!-- Policy 3 -->
+    <div class="policy-card" style="border-top:3px solid #10B981;">
+      <div class="policy-card-header">
+        <span class="badge badge-green">Health &amp; Safety</span>
+        <span class="badge badge-green" style="font-size:10px;">✓ Acknowledged</span>
+      </div>
+      <div class="policy-title">Workplace Health &amp; Safety Policy</div>
+      <div class="policy-meta">
+        <div>Effective: 1 April 2024</div>
+        <div>Version: v1.8</div>
+      </div>
+      <div class="policy-card-footer">
+        <span style="font-size:11px;color:#10B981;">✓ Acknowledged 3 Apr</span>
+        <a href="#" class="btn btn-secondary btn-sm">View policy</a>
+      </div>
+    </div>
+
+    <!-- Policy 4 -->
+    <div class="policy-card" style="border-top:3px solid #7C3AED;">
+      <div class="policy-card-header">
+        <span class="badge badge-purple">Benefits</span>
+        <span class="badge badge-green" style="font-size:10px;">✓ Acknowledged</span>
+      </div>
+      <div class="policy-title">Annual Leave &amp; Public Holidays Policy</div>
+      <div class="policy-meta">
+        <div>Effective: 1 January 2025</div>
+        <div>Version: v3.0</div>
+      </div>
+      <div class="policy-card-footer">
+        <span style="font-size:11px;color:#10B981;">✓ Acknowledged 6 Jan</span>
+        <a href="#" class="btn btn-secondary btn-sm">View policy</a>
+      </div>
+    </div>
+
+    <!-- Policy 5 -->
+    <div class="policy-card" style="border-top:3px solid #EA580C;">
+      <div class="policy-card-header">
+        <span class="badge badge-orange">Leave</span>
+        <span class="badge badge-green" style="font-size:10px;">✓ Acknowledged</span>
+      </div>
+      <div class="policy-title">Parental Leave Policy</div>
+      <div class="policy-meta">
+        <div>Effective: 1 February 2025</div>
+        <div>Version: v2.1</div>
+      </div>
+      <div class="policy-card-footer">
+        <span style="font-size:11px;color:#10B981;">✓ Acknowledged 2 Feb</span>
+        <a href="#" class="btn btn-secondary btn-sm">View policy</a>
+      </div>
+    </div>
+
+    <!-- Policy 6 -->
+    <div class="policy-card" style="border-top:3px solid #0D9488;">
+      <div class="policy-card-header">
+        <span class="badge badge-teal">Employment</span>
+        <span class="badge badge-amber" style="font-size:10px;">⚠ Action required</span>
+      </div>
+      <div class="policy-title">Equality, Diversity &amp; Inclusion Policy</div>
+      <div class="policy-meta">
+        <div>Effective: 1 March 2025</div>
+        <div>Version: v3.2</div>
+      </div>
+      <div class="policy-card-footer">
+        <span style="font-size:11px;color:#F59E0B;">⚠ Acknowledge by 31 Mar</span>
+        <a href="#" class="btn btn-primary btn-sm">View policy →</a>
+      </div>
+    </div>
+
+    <!-- Policy 7 -->
+    <div class="policy-card" style="border-top:3px solid #475569;">
+      <div class="policy-card-header">
+        <span class="badge badge-slate">Finance</span>
+        <span class="badge badge-green" style="font-size:10px;">✓ Acknowledged</span>
+      </div>
+      <div class="policy-title">Expense Claims Policy</div>
+      <div class="policy-meta">
+        <div>Effective: 1 October 2024</div>
+        <div>Version: v4.0</div>
+      </div>
+      <div class="policy-card-footer">
+        <span style="font-size:11px;color:#10B981;">✓ Acknowledged 1 Oct</span>
+        <a href="#" class="btn btn-secondary btn-sm">View policy</a>
+      </div>
+    </div>
+
+    <!-- Policy 8 -->
+    <div class="policy-card" style="border-top:3px solid #EF4444;">
+      <div class="policy-card-header">
+        <span class="badge badge-red">IT &amp; Security</span>
+        <span class="badge badge-green" style="font-size:10px;">✓ Acknowledged</span>
+      </div>
+      <div class="policy-title">Data Protection &amp; GDPR Policy</div>
+      <div class="policy-meta">
+        <div>Effective: 25 May 2024</div>
+        <div>Version: v2.5</div>
+      </div>
+      <div class="policy-card-footer">
+        <span style="font-size:11px;color:#10B981;">✓ Acknowledged 25 May</span>
+        <a href="#" class="btn btn-secondary btn-sm">View policy</a>
+      </div>
+    </div>
+
+    <!-- Policy 9 -->
+    <div class="policy-card" style="border-top:3px solid #2563EB;">
+      <div class="policy-card-header">
+        <span class="badge badge-blue">Employment</span>
+        <span class="badge badge-green" style="font-size:10px;">✓ Acknowledged</span>
+      </div>
+      <div class="policy-title">Disciplinary &amp; Grievance Procedure</div>
+      <div class="policy-meta">
+        <div>Effective: 1 January 2024</div>
+        <div>Version: v1.4</div>
+      </div>
+      <div class="policy-card-footer">
+        <span style="font-size:11px;color:#10B981;">✓ Acknowledged 5 Jan</span>
+        <a href="#" class="btn btn-secondary btn-sm">View policy</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ═══════════════ STATE B: POLICY DOCUMENT ═══════════════ -->
+
+  <div class="section-divider-large">
+    <span>📄 Policy document view — Information Security Policy v4.1</span>
+  </div>
+
+  <div id="policy-doc">
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+      <a href="hr-policies.html">HR &amp; Policies</a>
+      <span class="sep">›</span>
+      <a href="hr-policies.html">Policy Library</a>
+      <span class="sep">›</span>
+      <a href="hr-policies.html">IT &amp; Security</a>
+      <span class="sep">›</span>
+      <span class="current">Information Security Policy v4.1</span>
+    </div>
+
+    <!-- Acknowledgement banner -->
+    <div class="alert alert-amber" style="margin-bottom:20px;">
+      <span class="alert-icon">⚠</span>
+      <div class="alert-body">
+        <div class="alert-title">Action required — You must acknowledge this policy</div>
+        <div>You are required to read and acknowledge the Information Security Policy by <strong>30 March 2025</strong>. This is a mandatory compliance requirement for all Axiom employees. 42 employees have not yet acknowledged this version.</div>
+      </div>
+      <button class="btn btn-primary" style="flex-shrink:0;margin-left:12px;" onclick="showAcknowledged()">Acknowledge now →</button>
+    </div>
+
+    <div class="policy-doc-layout">
+
+      <!-- Policy document -->
+      <div>
+        <div class="policy-header">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+            <span class="badge badge-red">IT &amp; Security</span>
+            <span class="badge badge-slate">v4.1</span>
+            <span class="badge badge-green">Current</span>
+          </div>
+          <h1 class="policy-doc-title">Information Security Policy</h1>
+          <div class="policy-doc-meta">
+            <span>👤 Owner: Chief Information Security Officer</span>
+            <span style="color:#E2E8F0;">|</span>
+            <span>📅 Effective: 1 March 2025</span>
+            <span style="color:#E2E8F0;">|</span>
+            <span>🔁 Last reviewed: 28 February 2025</span>
+            <span style="color:#E2E8F0;">|</span>
+            <span>📅 Next review: 28 February 2026</span>
+            <span style="color:#E2E8F0;">|</span>
+            <span>👥 Scope: All employees</span>
+          </div>
+        </div>
+
+        <div class="policy-body">
+
+          <h2>1. Purpose</h2>
+          <p>
+            This policy establishes the framework for protecting Axiom Technology's information assets — including
+            data, systems, networks, and devices — against unauthorised access, disclosure, modification, destruction,
+            or disruption. It applies to all employees, contractors, consultants, and third parties who have access
+            to Axiom systems or data, regardless of location.
+          </p>
+          <p>
+            Compliance with this policy is mandatory. Failure to comply may result in disciplinary action, up to and
+            including termination of employment, and may constitute a criminal offence under applicable legislation
+            including the UK Computer Misuse Act 1990 and the UK GDPR.
+          </p>
+
+          <h2>2. Scope</h2>
+          <p>This policy applies to:</p>
+          <ul>
+            <li>All permanent and temporary employees of Axiom Technology</li>
+            <li>All contractors, consultants, and agency workers accessing Axiom systems</li>
+            <li>All third-party suppliers with access to Axiom data or networks</li>
+            <li>All Axiom-owned or managed systems, devices, and cloud services, whether accessed from office or remote locations</li>
+          </ul>
+
+          <h2>3. Password Requirements</h2>
+          <p>All accounts must comply with the following password requirements:</p>
+          <ul>
+            <li>Minimum length: <strong>14 characters</strong></li>
+            <li>Must contain at least one uppercase letter, one lowercase letter, one number, and one special character</li>
+            <li>Passwords must not contain your name, username, or any variation of "Axiom"</li>
+            <li>Passwords must not be reused within the last <strong>12 months</strong></li>
+            <li>Passwords must be changed immediately if compromise is suspected</li>
+            <li><strong>Multi-factor authentication (MFA) is mandatory</strong> for all systems accessible outside the corporate network. There are no exceptions.</li>
+            <li>Passwords must never be shared, written down, or stored in unencrypted plain text. Use the company-approved password manager: <strong>1Password (Enterprise)</strong></li>
+          </ul>
+          <p>
+            Password resets are handled via self-service through Azure Active Directory. If you are locked out,
+            contact the IT Help Desk at <a href="it-help.html">IT Help</a> or Ext. 2001.
+          </p>
+
+          <h2>4. Device Usage Policy</h2>
+          <p>
+            All devices used to access Axiom systems — whether company-issued or personal (BYOD) — must meet the
+            following minimum security requirements:
+          </p>
+          <ul>
+            <li>Full-disk encryption must be enabled (FileVault on macOS, BitLocker on Windows)</li>
+            <li>Automatic screen lock must be configured to activate within <strong>5 minutes</strong> of inactivity</li>
+            <li>Operating system and all applications must be updated within <strong>14 days</strong> of a security patch release</li>
+            <li>The Axiom endpoint management agent (Jamf for macOS, Intune for Windows) must be installed and active</li>
+            <li>Devices must not be used by unauthorised third parties, including family members</li>
+          </ul>
+          <p>
+            Loss or theft of any device with access to Axiom systems must be reported to IT immediately by contacting
+            the IT Help Desk and the employee's line manager. Do not wait until Monday if the loss occurs on a weekend.
+          </p>
+
+          <h2>5. Data Classification</h2>
+          <p>Axiom classifies data into four levels. Handling requirements differ by classification:</p>
+          <table class="class-table">
+            <thead>
+              <tr>
+                <th>Classification</th>
+                <th>Description</th>
+                <th>Examples</th>
+                <th>Handling requirements</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong style="color:#EF4444;">🔴 Restricted</strong></td>
+                <td>Highest sensitivity. Unauthorised disclosure would cause severe harm.</td>
+                <td>Personal data (GDPR), authentication credentials, source code, M&amp;A information</td>
+                <td>Encrypted at rest and in transit. Access on need-to-know only. No cloud storage unless approved by CISO.</td>
+              </tr>
+              <tr>
+                <td><strong style="color:#F59E0B;">🟡 Confidential</strong></td>
+                <td>Internal use only. Disclosure may harm Axiom or individuals.</td>
+                <td>Financial reports, HR records, client contracts, internal strategy docs</td>
+                <td>Encrypted in transit. Access limited to relevant teams. Not to be shared externally without approval.</td>
+              </tr>
+              <tr>
+                <td><strong style="color:#2563EB;">🔵 Internal</strong></td>
+                <td>For all Axiom employees. Not for external distribution.</td>
+                <td>Internal policies, project plans, meeting notes, team wikis</td>
+                <td>Standard controls. No external sharing. Can be stored on approved internal tools.</td>
+              </tr>
+              <tr>
+                <td><strong style="color:#10B981;">🟢 Public</strong></td>
+                <td>Approved for external publication.</td>
+                <td>Marketing content, job descriptions, published blog posts</td>
+                <td>No special restrictions once approved for public release.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h2>6. Reporting Security Incidents</h2>
+          <p>
+            All suspected security incidents — including phishing attempts, malware infections, data loss, or
+            unauthorised access — must be reported <strong>immediately</strong> to the IT Security team.
+          </p>
+          <p>How to report:</p>
+          <ol>
+            <li>Do not attempt to investigate or resolve a suspected security incident yourself</li>
+            <li>If a phishing email is received: do not click any links; forward it as an attachment to <a href="mailto:security@axiomtech.io">security@axiomtech.io</a></li>
+            <li>For all other incidents: raise a ticket via <a href="it-help.html">IT Help</a> and select <em>Security Incident</em> as the category — this triggers an immediate alert to the security team</li>
+            <li>For critical incidents (e.g. active ransomware, confirmed data breach): call the IT emergency line: <strong>+44 20 7XXX XXXX</strong> (available 24/7)</li>
+          </ol>
+          <p>
+            Employees who report security incidents in good faith will not face disciplinary action, even if the
+            incident resulted from their own mistake. Reporting quickly is always the right response.
+          </p>
+
+        </div>
+
+        <!-- Version history (collapsed) -->
+        <div class="version-history">
+          <button class="vh-toggle" onclick="toggleVH(this)">
+            📋 Version history
+            <span>⌄</span>
+          </button>
+          <div class="vh-content" id="vh-content">
+            <table style="width:100%;">
+              <thead>
+                <tr>
+                  <th>Version</th>
+                  <th>Effective date</th>
+                  <th>Author</th>
+                  <th>Changes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>v4.1</strong></td>
+                  <td>1 Mar 2025</td>
+                  <td>CISO</td>
+                  <td>Updated password minimum length to 14 chars; added MFA mandate with no exceptions clause; added BYOD patch timeline</td>
+                </tr>
+                <tr>
+                  <td>v4.0</td>
+                  <td>1 Jan 2025</td>
+                  <td>CISO</td>
+                  <td>Full annual review; updated data classification table; added Security Incident reporting procedure; updated to UK GDPR post-Brexit</td>
+                </tr>
+                <tr>
+                  <td>v3.2</td>
+                  <td>15 Aug 2024</td>
+                  <td>IT Ops</td>
+                  <td>Interim update: added Axiom endpoint agent requirement; updated screen lock timeout from 10 to 5 minutes</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right sidebar -->
+      <div>
+        <div class="card" style="margin-bottom:16px;border-color:#FDE68A;background:#FFFBEB;">
+          <div style="font-size:13px;font-weight:700;color:#92400E;margin-bottom:8px;">⚠ Action required</div>
+          <div style="font-size:12px;color:#92400E;margin-bottom:10px;">You must acknowledge this policy by <strong>30 March 2025</strong>.</div>
+          <div style="font-size:11px;color:#B45309;margin-bottom:12px;">By acknowledging, you confirm you have read, understood, and agree to comply with this policy.</div>
+          <button class="btn btn-primary w-full" style="justify-content:center;" onclick="showAcknowledged()">I have read and understood this policy</button>
+          <div style="font-size:10px;color:#B45309;margin-top:6px;text-align:center;">Your acknowledgement will be recorded with a timestamp</div>
+        </div>
+
+        <div class="card" style="margin-bottom:16px;">
+          <div style="font-size:12px;font-weight:700;margin-bottom:10px;">Policy owner</div>
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+            <div class="avatar avatar-sm av-red">RS</div>
+            <div>
+              <div style="font-size:12px;font-weight:600;">Ryan Singh</div>
+              <div style="font-size:11px;color:#64748B;">Chief Information Security Officer</div>
+            </div>
+          </div>
+          <div style="font-size:11px;color:#64748B;">Questions about this policy? Contact Ryan or the IT security team.</div>
+          <div style="margin-top:8px;font-size:11px;"><a href="mailto:security@axiomtech.io" style="color:#2563EB;">security@axiomtech.io</a></div>
+        </div>
+
+        <div class="card" style="margin-bottom:16px;">
+          <div style="font-size:12px;font-weight:700;margin-bottom:10px;">Related policies</div>
+          <a href="#" style="font-size:12px;color:#2563EB;padding:6px 0;border-bottom:1px solid #E2E8F0;display:block;">Data Protection &amp; GDPR Policy</a>
+          <a href="#" style="font-size:12px;color:#2563EB;padding:6px 0;border-bottom:1px solid #E2E8F0;display:block;">Acceptable Use Policy</a>
+          <a href="#" style="font-size:12px;color:#2563EB;padding:6px 0;display:block;">Remote Working Security Guidelines</a>
+        </div>
+
+        <div class="card">
+          <div style="font-size:12px;font-weight:700;margin-bottom:8px;">Acknowledgement status</div>
+          <div style="font-size:12px;color:#64748B;margin-bottom:8px;">Company-wide acknowledgement for v4.1:</div>
+          <div class="progress-bar-wrap" style="height:8px;margin-bottom:4px;">
+            <div class="progress-bar-fill green" style="width:87%;"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:#94A3B8;">
+            <span>87% acknowledged</span>
+            <span>326 / 374 employees</span>
+          </div>
+          <div style="margin-top:6px;font-size:11px;color:#F59E0B;">⚠ 48 employees not yet acknowledged — deadline 30 Mar</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Success overlay -->
+  <div id="ack-success" style="display:none;position:fixed;bottom:24px;right:24px;z-index:300;background:#D1FAE5;border:1px solid #6EE7B7;border-radius:10px;padding:16px 20px;max-width:320px;box-shadow:0 8px 24px rgba(0,0,0,0.12);">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <span style="font-size:24px;">✅</span>
+      <div>
+        <div style="font-size:14px;font-weight:700;color:#065F46;">Policy acknowledged</div>
+        <div style="font-size:12px;color:#047857;margin-top:2px;">Your acknowledgement has been recorded at <span id="ack-time"></span>. A confirmation has been sent to your email.</div>
+      </div>
+      <button onclick="document.getElementById('ack-success').style.display='none'" style="background:none;border:none;cursor:pointer;font-size:18px;color:#047857;margin-left:4px;">✕</button>
+    </div>
+  </div>
+
+<script src="_nav.js"></script>
+<script>
+document.querySelectorAll('.pcat-tab').forEach(tab => {
+  tab.addEventListener('click', function() {
+    document.querySelectorAll('.pcat-tab').forEach(t => t.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+function toggleVH(btn) {
+  const content = document.getElementById('vh-content');
+  content.classList.toggle('open');
+  btn.querySelector('span').textContent = content.classList.contains('open') ? '⌃' : '⌄';
+}
+function showAcknowledged() {
+  const now = new Date();
+  document.getElementById('ack-time').textContent = now.toLocaleTimeString('en-GB', {hour:'2-digit',minute:'2-digit'}) + ', ' + now.toLocaleDateString('en-GB', {day:'numeric',month:'long',year:'numeric'});
+  document.getElementById('ack-success').style.display = 'block';
+  // Update amber alert to green
+  const amberAlert = document.querySelector('.alert-amber');
+  if (amberAlert) {
+    amberAlert.className = 'alert alert-green';
+    amberAlert.querySelector('.alert-title').textContent = '✓ Policy acknowledged — Thank you';
+    amberAlert.querySelector('.alert-body div:last-child').textContent = 'Your acknowledgement has been recorded. You are compliant with this policy requirement.';
+    const ackBtn = amberAlert.querySelector('.btn');
+    if (ackBtn) ackBtn.remove();
+  }
+}
+</script>
+</body>
+</html>

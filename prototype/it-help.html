@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IT Help — Axiom Tech Intranet</title>
+  <link rel="stylesheet" href="_styles.css" />
+  <style>
+    .it-hero {
+      background: linear-gradient(135deg, #1E3A5F 0%, #2563EB 100%);
+      border-radius: 12px;
+      padding: 32px;
+      color: #fff;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+    .it-hero h1 { font-size: 28px; font-weight: 700; margin-bottom: 6px; }
+    .it-hero p { font-size: 15px; opacity: 0.85; }
+
+    .status-bar {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      background: rgba(255,255,255,0.12);
+      border-radius: 8px;
+      padding: 10px 20px;
+      margin-top: 16px;
+      font-size: 13px;
+    }
+    .status-bar .dot { width: 8px; height: 8px; border-radius: 50%; background: #10B981; flex-shrink: 0; }
+
+    .self-service-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+      margin-bottom: 28px;
+    }
+    .ss-tile {
+      background: #fff;
+      border: 1px solid #E2E8F0;
+      border-radius: 10px;
+      padding: 20px 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: box-shadow 0.15s, border-color 0.15s;
+      text-decoration: none;
+      display: block;
+    }
+    .ss-tile:hover { box-shadow: 0 6px 20px rgba(0,0,0,0.1); border-color: #2563EB; text-decoration: none; }
+    .ss-tile-icon { font-size: 28px; margin-bottom: 8px; display: block; }
+    .ss-tile-title { font-size: 13px; font-weight: 700; color: #0F172A; }
+    .ss-tile-desc { font-size: 11px; color: #64748B; margin-top: 3px; }
+    .ss-tile-time { font-size: 10px; color: #94A3B8; margin-top: 6px; }
+
+    .accordion-item { border: 1px solid #E2E8F0; border-radius: 8px; margin-bottom: 8px; overflow:hidden; }
+    .accordion-trigger { width:100%; padding:14px 16px; display:flex; align-items:center; justify-content:space-between; background:none; border:none; font-size:13px; font-weight:600; color:#0F172A; text-align:left; cursor:pointer; }
+    .accordion-trigger:hover { background: #F8FAFC; }
+    .accordion-content { padding: 0 16px 14px; font-size:13px; color:#64748B; line-height:1.6; display:none; }
+    .accordion-content.open { display:block; }
+
+    /* Raise ticket form section */
+    .section-divider {
+      display: flex; align-items: center; gap: 12px; margin: 32px 0;
+    }
+    .section-divider::before, .section-divider::after {
+      content:''; flex:1; height:1px; background: #E2E8F0;
+    }
+    .section-divider-label { font-size:14px; font-weight:600; color:#64748B; white-space:nowrap; }
+
+    .sla-box {
+      background: #EFF6FF; border: 1px solid #BFDBFE;
+      border-radius: 8px; padding: 12px 16px;
+      display: flex; align-items: center; gap: 10px;
+      font-size: 13px; color: #1E40AF;
+      margin-bottom: 16px;
+    }
+
+    .device-chip {
+      background: #F1F5F9; border: 1px solid #E2E8F0;
+      border-radius: 6px; padding: 8px 12px;
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 12px; color: #0F172A;
+    }
+    .device-chip .chip-icon { font-size: 16px; }
+
+    .success-card {
+      background: #D1FAE5; border: 1px solid #6EE7B7;
+      border-radius: 10px; padding: 20px 24px;
+      display: flex; align-items: center; gap: 16px;
+    }
+    .success-icon { font-size: 32px; flex-shrink: 0; }
+    .success-title { font-size: 16px; font-weight: 700; color: #065F46; }
+    .success-desc { font-size: 13px; color: #047857; margin-top: 3px; }
+
+    .two-col { display:grid; grid-template-columns: 1fr 1fr; gap:24px; }
+    .priority-grid { display:grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap:8px; }
+    .priority-option { display:none; }
+    .priority-label {
+      display:flex; flex-direction:column; align-items:center; gap:4px;
+      padding: 10px 8px; border: 2px solid #E2E8F0; border-radius:8px;
+      cursor:pointer; transition: all 0.15s; text-align:center;
+    }
+    .priority-label:has(input:checked) { border-color: #2563EB; background: #EFF6FF; }
+    .priority-label .p-icon { font-size: 18px; }
+    .priority-label .p-name { font-size: 12px; font-weight: 600; }
+    .priority-label .p-desc { font-size: 10px; color: #94A3B8; }
+  </style>
+</head>
+<body>
+
+  <!-- IT Hero -->
+  <div class="it-hero">
+    <div style="font-size:40px;margin-bottom:10px;">💻</div>
+    <h1>IT Support</h1>
+    <p>How can we help you today? Browse self-service guides or raise a ticket with our team.</p>
+    <div class="status-bar">
+      <div class="dot"></div>
+      <span><strong>All systems operational</strong> — Last checked 2 minutes ago</span>
+      <span style="opacity:0.6">·</span>
+      <a href="#" style="color:rgba(255,255,255,0.8);">View system status →</a>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 300px;gap:24px;">
+
+    <div>
+      <!-- Self-service tiles -->
+      <div style="margin-bottom:8px;">
+        <div class="section-title">Self-service options</div>
+        <div style="font-size:12px;color:#64748B;">Resolve common issues yourself — no ticket needed</div>
+      </div>
+      <div class="self-service-grid">
+        <a href="#" class="ss-tile">
+          <span class="ss-tile-icon">🔑</span>
+          <div class="ss-tile-title">Reset Password</div>
+          <div class="ss-tile-desc">Self-service via Azure AD portal</div>
+          <div class="ss-tile-time">⏱ Estimated: 2 min</div>
+        </a>
+        <a href="#" class="ss-tile">
+          <span class="ss-tile-icon">🔒</span>
+          <div class="ss-tile-title">VPN Setup</div>
+          <div class="ss-tile-desc">Connect to Axiom VPN (GlobalProtect)</div>
+          <div class="ss-tile-time">⏱ Estimated: 10 min</div>
+        </a>
+        <a href="#" class="ss-tile">
+          <span class="ss-tile-icon">💻</span>
+          <div class="ss-tile-title">New Hardware Request</div>
+          <div class="ss-tile-desc">Laptop, monitor, peripherals</div>
+          <div class="ss-tile-time">⏱ Estimated: 5 min · 3–5 day lead</div>
+        </a>
+        <a href="#" class="ss-tile">
+          <span class="ss-tile-icon">📦</span>
+          <div class="ss-tile-title">Software Installation</div>
+          <div class="ss-tile-desc">Request app access or licences</div>
+          <div class="ss-tile-time">⏱ Estimated: 5 min</div>
+        </a>
+        <a href="#" class="ss-tile">
+          <span class="ss-tile-icon">🔐</span>
+          <div class="ss-tile-title">Account Access</div>
+          <div class="ss-tile-desc">Request access to systems or repos</div>
+          <div class="ss-tile-time">⏱ Estimated: 5 min · Manager approval</div>
+        </a>
+        <a href="#raise" class="ss-tile">
+          <span class="ss-tile-icon">🐛</span>
+          <div class="ss-tile-title">Report a Bug</div>
+          <div class="ss-tile-desc">Report an intranet or tool issue</div>
+          <div class="ss-tile-time">⏱ Estimated: 3 min</div>
+        </a>
+      </div>
+
+      <!-- Common Issues accordion -->
+      <div class="section-title" style="margin-bottom:10px;">Common issues</div>
+      <div class="accordion-item">
+        <button class="accordion-trigger" onclick="toggleAccordion(this)">
+          <span>🔒 VPN not connecting or slow</span>
+          <span style="font-size:18px;color:#94A3B8;">⌄</span>
+        </button>
+        <div class="accordion-content">
+          <p><strong>Step 1:</strong> Check that GlobalProtect is running — look for the globe icon in your system tray or menu bar.</p>
+          <p style="margin-top:8px;"><strong>Step 2:</strong> Disconnect and reconnect using the gateway nearest to your location. London office users should select <code style="background:#F1F5F9;padding:1px 4px;border-radius:3px;">uk-london-gw1</code>.</p>
+          <p style="margin-top:8px;"><strong>Step 3:</strong> If latency persists, check the <a href="#">system status page</a> for known issues. There is currently a known VPN latency issue in London — engineering is working on a fix.</p>
+          <p style="margin-top:8px;">Still stuck? <a href="#raise">Raise a ticket</a> and select <em>Network &gt; VPN</em> as the category.</p>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-trigger" onclick="toggleAccordion(this)">
+          <span>💬 Slack not loading or showing connection errors</span>
+          <span style="font-size:18px;color:#94A3B8;">⌄</span>
+        </button>
+        <div class="accordion-content">
+          <p><strong>Step 1:</strong> Completely quit Slack (Cmd+Q / right-click → Quit, not just close the window) and relaunch it.</p>
+          <p style="margin-top:8px;"><strong>Step 2:</strong> Check <a href="https://status.slack.com" target="_blank">status.slack.com</a> for a platform-wide outage.</p>
+          <p style="margin-top:8px;"><strong>Step 3:</strong> Clear the Slack cache: Help menu → Troubleshooting → Clear Cache and Restart.</p>
+          <p style="margin-top:8px;"><strong>Step 4:</strong> If none of the above work, use <a href="https://app.slack.com" target="_blank">the web version</a> while we investigate. <a href="#raise">Raise a ticket</a> if the issue persists after 30 minutes.</p>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-trigger" onclick="toggleAccordion(this)">
+          <span>🖨 Printer setup — London office</span>
+          <span style="font-size:18px;color:#94A3B8;">⌄</span>
+        </button>
+        <div class="accordion-content">
+          <p>London office printers are on the <code style="background:#F1F5F9;padding:1px 4px;border-radius:3px;">axm-london-print</code> network. To add a printer:</p>
+          <ol style="margin: 8px 0 0 20px; font-size:13px; line-height:1.8;">
+            <li>Connect to the office Wi-Fi or VPN (printers are not accessible on guest networks)</li>
+            <li>Open System Preferences → Printers &amp; Scanners → Add (+)</li>
+            <li>Select the printer from the list — look for <strong>Axiom-LND-Floor3-HP</strong> or <strong>Axiom-LND-Floor1-Xerox</strong></li>
+            <li>Download the driver if prompted (link in the KB article)</li>
+          </ol>
+          <p style="margin-top:8px;"><a href="knowledge-article.html">Full setup guide →</a></p>
+        </div>
+      </div>
+
+      <div class="section-divider" id="raise">
+        <span class="section-divider-label">Can't find what you need? Raise a ticket</span>
+      </div>
+
+      <!-- Raise a Ticket Form -->
+      <div class="card">
+        <div style="margin-bottom:20px;">
+          <div style="font-size:18px;font-weight:700;margin-bottom:4px;">🎫 Raise an IT Support Ticket</div>
+          <div style="font-size:13px;color:#64748B;">Our team will respond within the SLA for your selected priority. You'll receive updates by email and in My Tickets.</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Issue category <span class="required">*</span></label>
+          <select class="form-select" onchange="updateSLA(this.value)">
+            <option value="">— Select a category —</option>
+            <option>Hardware</option>
+            <option>Software</option>
+            <option selected>Access &amp; Permissions</option>
+            <option>Network</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Summary <span class="required">*</span></label>
+          <input type="text" class="form-input" placeholder="Brief description of your issue" value="GitHub Actions OIDC token failing in deployment workflow" />
+          <div class="form-hint">Keep it concise — e.g. "Can't access Figma" or "Laptop won't turn on"</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Description</label>
+          <textarea class="form-textarea" style="min-height:120px;">When running the production deployment GitHub Actions workflow, the OIDC token exchange with AWS fails with a "Token audience mismatch" error. This started occurring after the AWS IAM role was updated on 10 March. The staging environment works fine — issue appears to be with the production IAM role configuration.
+
+Error: "Error assuming role: Token audience mismatch. Expected: sts.amazonaws.com, got: sts.eu-west-2.amazonaws.com"</textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Priority <span class="required">*</span></label>
+          <div class="priority-grid">
+            <label class="priority-label">
+              <input type="radio" name="priority" class="priority-option" value="low" />
+              <span class="p-icon">🟢</span>
+              <span class="p-name">Low</span>
+              <span class="p-desc">No time pressure</span>
+            </label>
+            <label class="priority-label">
+              <input type="radio" name="priority" class="priority-option" value="medium" checked />
+              <span class="p-icon">🟡</span>
+              <span class="p-name">Medium</span>
+              <span class="p-desc">Blocks some work</span>
+            </label>
+            <label class="priority-label">
+              <input type="radio" name="priority" class="priority-option" value="high" />
+              <span class="p-icon">🟠</span>
+              <span class="p-name">High</span>
+              <span class="p-desc">Blocking my work</span>
+            </label>
+            <label class="priority-label">
+              <input type="radio" name="priority" class="priority-option" value="critical" />
+              <span class="p-icon">🔴</span>
+              <span class="p-name">Critical</span>
+              <span class="p-desc">Production down</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Affected device</label>
+          <div class="device-chip">
+            <span class="chip-icon">💻</span>
+            <div>
+              <div style="font-weight:600;">MacBook Pro 16" (M3 Pro)</div>
+              <div style="font-size:11px;color:#64748B;">Asset tag: AXMLT-0342 · macOS 14.2 Sonoma · Assigned to: Alex Johnson</div>
+            </div>
+            <a href="#" style="margin-left:auto;font-size:11px;color:#2563EB;">Change</a>
+          </div>
+          <div class="form-hint">Auto-populated from your asset record. <a href="#">Not your device?</a></div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Attachments</label>
+          <div class="file-upload-area">
+            <div style="font-size:24px;margin-bottom:6px;">📎</div>
+            <div style="font-weight:500;color:#0F172A;">Drag &amp; drop files here</div>
+            <div style="font-size:12px;color:#94A3B8;margin-top:4px;">or <span style="color:#2563EB;cursor:pointer;text-decoration:underline;">browse to upload</span></div>
+            <div style="font-size:11px;color:#94A3B8;margin-top:6px;">Screenshots, logs, and error messages are helpful · Max 25MB per file</div>
+          </div>
+        </div>
+
+        <!-- SLA Info Box -->
+        <div class="sla-box" id="sla-box">
+          <span style="font-size:20px;">🕐</span>
+          <div>
+            <strong>Priority: Medium</strong> — Expected first response within <strong>4 business hours</strong>
+            <div style="font-size:11px;color:#3B82F6;margin-top:2px;">SLA clock starts when the ticket is submitted · You'll receive email updates</div>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:10px;">
+          <button class="btn btn-primary btn-lg" onclick="showSuccess()">Submit ticket</button>
+          <button class="btn btn-secondary">Save as draft</button>
+        </div>
+      </div>
+
+      <!-- Success card (hidden initially) -->
+      <div class="success-card mt-20" id="success-card" style="display:none;">
+        <div class="success-icon">✅</div>
+        <div>
+          <div class="success-title">Ticket #AX-2847 created successfully</div>
+          <div class="success-desc">
+            We've received your request and assigned it to the IT Operations team.<br />
+            You'll receive email updates at <strong>alex.johnson@axiomtech.io</strong> and can track progress in <a href="#" style="color:#047857;">My Tickets</a>.<br />
+            <strong>Expected first response:</strong> by 17:00 today (4 business hours)
+          </div>
+          <div style="margin-top:10px;display:flex;gap:8px;">
+            <a href="#" class="btn btn-secondary btn-sm">View ticket →</a>
+            <a href="knowledge-article.html" class="btn btn-ghost btn-sm">Browse self-help guides</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Right sidebar -->
+    <div>
+      <div class="card" style="margin-bottom:16px;">
+        <div class="card-title" style="margin-bottom:12px;">📬 My Recent Tickets</div>
+        <div style="padding:8px 0;border-bottom:1px solid #E2E8F0;">
+          <div style="font-size:12px;font-weight:600;color:#2563EB;">#AX-2801</div>
+          <div style="font-size:12px;color:#0F172A;">GitHub Actions pipeline failing on staging</div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:4px;">
+            <span style="font-size:11px;color:#94A3B8;">5 Mar 2026</span>
+            <span class="badge badge-green">Resolved</span>
+          </div>
+        </div>
+        <div style="padding:8px 0;border-bottom:1px solid #E2E8F0;">
+          <div style="font-size:12px;font-weight:600;color:#2563EB;">#AX-2744</div>
+          <div style="font-size:12px;color:#0F172A;">OIDC token expiry in workflow</div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:4px;">
+            <span style="font-size:11px;color:#94A3B8;">21 Feb 2026</span>
+            <span class="badge badge-green">Resolved</span>
+          </div>
+        </div>
+        <div style="padding:8px 0;">
+          <div style="font-size:12px;font-weight:600;color:#2563EB;">#AX-2690</div>
+          <div style="font-size:12px;color:#0F172A;">Monitor flicker on Dell external display</div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:4px;">
+            <span style="font-size:11px;color:#94A3B8;">3 Feb 2026</span>
+            <span class="badge badge-green">Resolved</span>
+          </div>
+        </div>
+        <div style="margin-top:10px;"><a href="#" style="font-size:12px;color:#2563EB;">View all my tickets →</a></div>
+      </div>
+
+      <div class="card" style="margin-bottom:16px;">
+        <div class="card-title" style="margin-bottom:12px;">📡 System Status</div>
+        <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #E2E8F0;">
+          <span class="status-dot online" style="border:none;"></span>
+          <span style="font-size:12px;">Identity &amp; Access (SSO)</span>
+          <span style="margin-left:auto;font-size:10px;color:#10B981;font-weight:600;">Operational</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #E2E8F0;">
+          <span class="status-dot busy" style="border:none;background:#F59E0B;"></span>
+          <span style="font-size:12px;">VPN — London gateway</span>
+          <span style="margin-left:auto;font-size:10px;color:#D97706;font-weight:600;">Degraded</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #E2E8F0;">
+          <span class="status-dot online" style="border:none;"></span>
+          <span style="font-size:12px;">GitHub Enterprise</span>
+          <span style="margin-left:auto;font-size:10px;color:#10B981;font-weight:600;">Operational</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #E2E8F0;">
+          <span class="status-dot online" style="border:none;"></span>
+          <span style="font-size:12px;">Jira / Confluence</span>
+          <span style="margin-left:auto;font-size:10px;color:#10B981;font-weight:600;">Operational</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;padding:6px 0;">
+          <span class="status-dot online" style="border:none;"></span>
+          <span style="font-size:12px;">Email / Microsoft 365</span>
+          <span style="margin-left:auto;font-size:10px;color:#10B981;font-weight:600;">Operational</span>
+        </div>
+        <div style="margin-top:10px;"><a href="#" style="font-size:12px;color:#2563EB;">Full status page →</a></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title" style="margin-bottom:10px;">📞 Contact IT</div>
+        <div style="font-size:12px;color:#64748B;margin-bottom:10px;">Can't find what you need? The team is available Mon–Fri, 08:00–18:00 GMT.</div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <div class="avatar avatar-sm av-teal">JR</div>
+          <div>
+            <div style="font-size:12px;font-weight:600;">Jordan Rivera</div>
+            <div style="font-size:11px;color:#64748B;">IT Lead · On duty today</div>
+          </div>
+          <span class="status-dot online" style="border:none;margin-left:auto;"></span>
+        </div>
+        <div style="font-size:12px;color:#64748B;margin-bottom:6px;">💬 Slack: <a href="#" style="color:#2563EB;">#it-support</a></div>
+        <div style="font-size:12px;color:#64748B;">📧 <a href="mailto:it@axiomtech.io" style="color:#2563EB;">it@axiomtech.io</a></div>
+        <div style="font-size:12px;color:#64748B;margin-top:4px;">📞 Ext. 2001 (urgent hardware only)</div>
+      </div>
+    </div>
+  </div>
+
+<script src="_nav.js"></script>
+<script>
+function toggleAccordion(btn) {
+  const content = btn.nextElementSibling;
+  content.classList.toggle('open');
+  btn.querySelector('span:last-child').textContent = content.classList.contains('open') ? '⌃' : '⌄';
+}
+function showSuccess() {
+  document.getElementById('success-card').style.display = 'flex';
+  document.getElementById('success-card').scrollIntoView({behavior:'smooth'});
+}
+function updateSLA(val) {
+  const box = document.getElementById('sla-box');
+  const slas = { 'Hardware':'8 business hours', 'Software':'4 business hours', 'Access & Permissions':'4 business hours', 'Network':'2 business hours', 'Other':'8 business hours', '':'4 business hours' };
+  const priorities = { 'Hardware':'Low', 'Software':'Medium', 'Access & Permissions':'Medium', 'Network':'High', 'Other':'Low', '':'Medium' };
+  box.querySelector('strong').textContent = 'Priority: ' + (priorities[val]||'Medium') + ' — Expected first response within ' + (slas[val]||'4 business hours');
+}
+</script>
+</body>
+</html>

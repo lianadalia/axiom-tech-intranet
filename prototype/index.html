@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home — Axiom Tech Intranet</title>
+  <link rel="stylesheet" href="_styles.css" />
+  <style>
+    .greeting { font-size: 24px; font-weight: 700; color: #0F172A; }
+    .greeting-meta { font-size: 13px; color: #64748B; margin-top: 4px; display: flex; gap: 16px; align-items: center; }
+    .greeting-meta .weather { display: flex; align-items: center; gap: 5px; }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    /* Project cards */
+    .project-card {
+      padding: 12px 0;
+      border-bottom: 1px solid #E2E8F0;
+    }
+    .project-card:last-child { border-bottom: none; }
+    .project-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .project-name { font-size: 13px; font-weight: 600; color: #0F172A; }
+    .project-progress { font-size: 11px; color: #64748B; margin-top: 4px; }
+    .project-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; }
+
+    /* Doc rows */
+    .doc-row {
+      display: flex; align-items: center; gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px solid #E2E8F0;
+    }
+    .doc-row:last-child { border-bottom: none; }
+    .doc-icon { font-size: 16px; flex-shrink: 0; }
+    .doc-title { font-size: 13px; font-weight: 500; color: #0F172A; }
+    .doc-section { font-size: 11px; color: #64748B; margin-top: 1px; }
+    .doc-updated { font-size: 11px; color: #94A3B8; margin-left: auto; white-space: nowrap; }
+
+    /* Announcement */
+    .announcement-row {
+      padding: 10px 0;
+      border-bottom: 1px solid #E2E8F0;
+    }
+    .announcement-row:last-child { border-bottom: none; }
+    .announcement-title { font-size: 13px; font-weight: 600; color: #0F172A; margin: 4px 0 2px; }
+    .announcement-excerpt { font-size: 12px; color: #64748B; line-height: 1.5; }
+
+    /* Team member */
+    .team-member-row {
+      display: flex; align-items: center; gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid #E2E8F0;
+    }
+    .team-member-row:last-child { border-bottom: none; }
+    .tm-info { flex: 1; }
+    .tm-name { font-size: 13px; font-weight: 500; }
+    .tm-role { font-size: 11px; color: #64748B; }
+    .tm-status-wrap { display: flex; align-items: center; gap: 4px; font-size: 11px; color: #64748B; }
+
+    /* Calendar */
+    .cal-item {
+      display: flex; gap: 12px; align-items: flex-start;
+      padding: 8px 0;
+      border-bottom: 1px solid #E2E8F0;
+    }
+    .cal-item:last-child { border-bottom: none; }
+    .cal-date {
+      background: #EFF6FF; border-radius: 6px;
+      padding: 4px 8px; text-align: center;
+      min-width: 44px; flex-shrink: 0;
+    }
+    .cal-day { font-size: 18px; font-weight: 700; color: #2563EB; line-height: 1; }
+    .cal-mon { font-size: 10px; text-transform: uppercase; color: #2563EB; font-weight: 600; }
+    .cal-event-title { font-size: 13px; font-weight: 500; }
+    .cal-event-time  { font-size: 11px; color: #64748B; margin-top: 2px; }
+  </style>
+</head>
+<body>
+
+  <!-- IT Status Banner -->
+  <div class="alert alert-amber" style="margin-bottom:0; border-radius:0; border-left:none; border-right:none; border-top:none; position:sticky;top:0;z-index:50;">
+    <span class="alert-icon">⚠</span>
+    <div class="alert-body">
+      <strong>Known issue:</strong> VPN latency elevated in London office since 09:15 —
+      <a href="it-help.html" style="color:#92400E; text-decoration:underline;">View details &amp; status updates</a>
+    </div>
+    <button onclick="this.parentElement.remove()" style="background:none;border:none;cursor:pointer;font-size:16px;color:#92400E;margin-left:8px;">✕</button>
+  </div>
+
+  <!-- Greeting -->
+  <div style="margin-top:8px;">
+    <div class="greeting">Good morning, Alex 👋</div>
+    <div class="greeting-meta">
+      <span>Wednesday, 11 March 2026</span>
+      <span>·</span>
+      <span class="weather">🌤 London · Partly cloudy 14°C</span>
+      <span>·</span>
+      <span>Sprint 12 of 20 — <strong>Project Ares</strong></span>
+    </div>
+  </div>
+
+  <!-- Quick Actions -->
+  <div class="grid-4 mt-20">
+    <a href="it-help.html#raise" class="quick-action-card">
+      <div class="quick-action-icon">🎫</div>
+      <div class="quick-action-label">Raise IT Ticket</div>
+      <div class="quick-action-desc">Get support fast</div>
+    </a>
+    <a href="search.html" class="quick-action-card">
+      <div class="quick-action-icon">🔍</div>
+      <div class="quick-action-label">Search Docs</div>
+      <div class="quick-action-desc">Find any document</div>
+    </a>
+    <a href="project.html" class="quick-action-card">
+      <div class="quick-action-icon">📊</div>
+      <div class="quick-action-label">View My Projects</div>
+      <div class="quick-action-desc">3 active projects</div>
+    </a>
+    <a href="#" class="quick-action-card">
+      <div class="quick-action-icon">📅</div>
+      <div class="quick-action-label">Book a Room</div>
+      <div class="quick-action-desc">London office</div>
+    </a>
+  </div>
+
+  <!-- Main dashboard grid -->
+  <div class="dashboard-grid">
+
+    <!-- Left column -->
+    <div>
+
+      <!-- My Projects -->
+      <div class="card mt-20">
+        <div class="card-header">
+          <div>
+            <div class="card-title">My Projects</div>
+            <div class="card-subtitle">3 active · Last synced from Jira 4 min ago</div>
+          </div>
+          <a href="project.html" class="card-link">View all →</a>
+        </div>
+
+        <!-- Project Ares -->
+        <div class="project-card">
+          <div class="project-meta">
+            <a href="project.html" style="font-weight:600;font-size:13px;color:#0F172A;">Project Ares — API Modernisation</a>
+            <span class="badge badge-blue">In Progress</span>
+            <span class="badge badge-slate" style="margin-left:auto;">Phase 2: Build</span>
+          </div>
+          <div class="project-progress">Sprint 12 of 20 · 64% budget utilised</div>
+          <div class="progress-bar-wrap mt-8" style="height:5px;">
+            <div class="progress-bar-fill" style="width:60%;"></div>
+          </div>
+          <div class="project-footer">
+            <div class="avatar-stack">
+              <div class="avatar avatar-xs av-blue">AJ</div>
+              <div class="avatar avatar-xs av-teal">JR</div>
+              <div class="avatar avatar-xs av-purple">SP</div>
+              <div class="avatar avatar-xs av-orange">MO</div>
+              <div class="avatar avatar-xs av-slate">+1</div>
+            </div>
+            <span style="font-size:11px;color:#64748B;">Next milestone: Auth Service complete — 28 Mar</span>
+          </div>
+        </div>
+
+        <!-- Project Beacon -->
+        <div class="project-card">
+          <div class="project-meta">
+            <a href="project.html" style="font-weight:600;font-size:13px;color:#0F172A;">Project Beacon — Developer Portal</a>
+            <span class="badge badge-purple">In Review</span>
+          </div>
+          <div class="project-progress">Sprint 8 of 10 · Review gates: 2 open</div>
+          <div class="progress-bar-wrap mt-8" style="height:5px;">
+            <div class="progress-bar-fill" style="width:80%;background:#7C3AED;"></div>
+          </div>
+          <div class="project-footer">
+            <div class="avatar-stack">
+              <div class="avatar avatar-xs av-indigo">LK</div>
+              <div class="avatar avatar-xs av-blue">AJ</div>
+              <div class="avatar avatar-xs av-pink">TM</div>
+            </div>
+            <span style="font-size:11px;color:#64748B;">Due for sign-off: 18 Mar</span>
+          </div>
+        </div>
+
+        <!-- API Gateway v3 -->
+        <div class="project-card">
+          <div class="project-meta">
+            <a href="project.html" style="font-weight:600;font-size:13px;color:#0F172A;">API Gateway v3 — Rate Limiting Module</a>
+            <span class="badge badge-slate">Planning</span>
+          </div>
+          <div class="project-progress">Kick-off scheduled 17 Mar · 5 team members</div>
+          <div class="progress-bar-wrap mt-8" style="height:5px;">
+            <div class="progress-bar-fill" style="width:10%;background:#94A3B8;"></div>
+          </div>
+          <div class="project-footer">
+            <div class="avatar-stack">
+              <div class="avatar avatar-xs av-blue">AJ</div>
+              <div class="avatar avatar-xs av-green">FN</div>
+            </div>
+            <span style="font-size:11px;color:#64748B;">Lead: Alex Johnson</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Docs -->
+      <div class="card mt-20">
+        <div class="card-header">
+          <div class="card-title">Recent Documents</div>
+          <a href="knowledge-article.html" class="card-link">Browse KB →</a>
+        </div>
+
+        <div class="doc-row">
+          <div class="doc-icon">📄</div>
+          <div style="flex:1;">
+            <div class="doc-title"><a href="knowledge-article.html">Configuring the CI/CD Deployment Pipeline</a></div>
+            <div class="doc-section">Knowledge Base › Engineering › DevOps &amp; CI/CD</div>
+          </div>
+          <div class="doc-updated">Today, 09:42</div>
+        </div>
+        <div class="doc-row">
+          <div class="doc-icon">📄</div>
+          <div style="flex:1;">
+            <div class="doc-title"><a href="#">Platform Engineering Runbook — Kubernetes Cluster</a></div>
+            <div class="doc-section">Knowledge Base › Engineering › Infrastructure</div>
+          </div>
+          <div class="doc-updated">Yesterday</div>
+        </div>
+        <div class="doc-row">
+          <div class="doc-icon">🗂</div>
+          <div style="flex:1;">
+            <div class="doc-title"><a href="#">ADR-047: API Gateway Rate Limiting Strategy</a></div>
+            <div class="doc-section">Knowledge Base › Architecture › ADRs</div>
+          </div>
+          <div class="doc-updated">7 Mar</div>
+        </div>
+        <div class="doc-row">
+          <div class="doc-icon">📋</div>
+          <div style="flex:1;">
+            <div class="doc-title"><a href="hr-policies.html">Information Security Policy v4.1</a></div>
+            <div class="doc-section">HR &amp; Policies › IT &amp; Security</div>
+          </div>
+          <div class="doc-updated">1 Mar</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Right column -->
+    <div>
+
+      <!-- Company Pulse -->
+      <div class="card mt-20">
+        <div class="card-header">
+          <div class="card-title">Company Pulse</div>
+          <a href="#" class="card-link">All news →</a>
+        </div>
+
+        <div class="announcement-row">
+          <span class="badge badge-slate">🏢 Company</span>
+          <div class="announcement-title">Q1 All-Hands: Recording &amp; Slides Available</div>
+          <div class="announcement-excerpt">The recording of last week's all-hands is now live on the intranet, including the CEO's full strategy briefing and Q&amp;A session.</div>
+          <div style="font-size:11px;color:#94A3B8;margin-top:4px;">Posted by Sarah Mitchell · 9 Mar</div>
+        </div>
+
+        <div class="announcement-row">
+          <span class="badge badge-blue">🛠 Engineering</span>
+          <div class="announcement-title">Platform Upgrade: Node.js 22 Migration Complete</div>
+          <div class="announcement-excerpt">All services have been successfully migrated to Node.js 22 LTS. Performance metrics show a 14% throughput improvement across the API layer.</div>
+          <div style="font-size:11px;color:#94A3B8;margin-top:4px;">Posted by Jordan Rivera · 8 Mar</div>
+        </div>
+
+        <div class="announcement-row">
+          <span class="badge badge-green">🎉 People</span>
+          <div class="announcement-title">Welcome Sam Patel — New Frontend Developer</div>
+          <div class="announcement-excerpt">Sam joins the Platform Engineering team this week. Say hello on Slack at <strong>#team-platform-eng</strong> and check out their profile!</div>
+          <div style="font-size:11px;color:#94A3B8;margin-top:4px;">Posted by Claire Fontaine · 10 Mar</div>
+        </div>
+      </div>
+
+      <!-- My Team -->
+      <div class="card mt-16">
+        <div class="card-header">
+          <div class="card-title">My Team</div>
+          <a href="profile.html" class="card-link">Full directory →</a>
+        </div>
+
+        <div class="team-member-row">
+          <div style="position:relative;display:inline-block;">
+            <div class="avatar avatar-sm av-teal">JR</div>
+            <div class="status-dot online" style="position:absolute;bottom:0;right:0;border-color:#fff;"></div>
+          </div>
+          <div class="tm-info">
+            <div class="tm-name"><a href="profile.html">Jordan Rivera</a></div>
+            <div class="tm-role">DevOps Lead</div>
+          </div>
+          <div class="tm-status-wrap"><span class="status-dot online" style="border:none;"></span> Available</div>
+        </div>
+
+        <div class="team-member-row">
+          <div style="position:relative;display:inline-block;">
+            <div class="avatar avatar-sm av-purple">SP</div>
+            <div class="status-dot online" style="position:absolute;bottom:0;right:0;border-color:#fff;"></div>
+          </div>
+          <div class="tm-info">
+            <div class="tm-name"><a href="onboarding.html">Sam Patel</a></div>
+            <div class="tm-role">Frontend Developer · New joiner</div>
+          </div>
+          <div class="tm-status-wrap"><span class="status-dot online" style="border:none;"></span> Available</div>
+        </div>
+
+        <div class="team-member-row">
+          <div style="position:relative;display:inline-block;">
+            <div class="avatar avatar-sm av-pink">LK</div>
+            <div class="status-dot busy" style="position:absolute;bottom:0;right:0;border-color:#fff;"></div>
+          </div>
+          <div class="tm-info">
+            <div class="tm-name"><a href="#">Lisa Kim</a></div>
+            <div class="tm-role">Backend Engineer</div>
+          </div>
+          <div class="tm-status-wrap"><span class="status-dot busy" style="border:none;"></span> In a meeting</div>
+        </div>
+
+        <div class="team-member-row">
+          <div style="position:relative;display:inline-block;">
+            <div class="avatar avatar-sm av-orange">MO</div>
+            <div class="status-dot away" style="position:absolute;bottom:0;right:0;border-color:#fff;"></div>
+          </div>
+          <div class="tm-info">
+            <div class="tm-name"><a href="#">Marcus Okafor</a></div>
+            <div class="tm-role">Senior PM</div>
+          </div>
+          <div class="tm-status-wrap"><span class="status-dot away" style="border:none;"></span> Away</div>
+        </div>
+      </div>
+
+      <!-- Upcoming -->
+      <div class="card mt-16">
+        <div class="card-header">
+          <div class="card-title">Upcoming</div>
+          <a href="#" class="card-link">Calendar →</a>
+        </div>
+
+        <div class="cal-item">
+          <div class="cal-date">
+            <div class="cal-day">11</div>
+            <div class="cal-mon">Mar</div>
+          </div>
+          <div>
+            <div class="cal-event-title">Sprint 12 Planning</div>
+            <div class="cal-event-time">10:00 – 11:30 · Google Meet · Project Ares</div>
+          </div>
+        </div>
+
+        <div class="cal-item">
+          <div class="cal-date">
+            <div class="cal-day">13</div>
+            <div class="cal-mon">Mar</div>
+          </div>
+          <div>
+            <div class="cal-event-title">1:1 with Jordan Rivera</div>
+            <div class="cal-event-time">14:00 – 14:30 · Zoom · Weekly sync</div>
+          </div>
+        </div>
+
+        <div class="cal-item">
+          <div class="cal-date">
+            <div class="cal-day">17</div>
+            <div class="cal-mon">Mar</div>
+          </div>
+          <div>
+            <div class="cal-event-title">API Gateway v3 Kick-off</div>
+            <div class="cal-event-time">09:00 – 10:00 · Room B2 · London office</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Open IT Tickets -->
+      <div class="card mt-16">
+        <div class="card-header">
+          <div class="card-title">My Open Tickets</div>
+          <a href="it-help.html" class="card-link">View all →</a>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #E2E8F0;">
+          <div>
+            <div style="font-size:12px;font-weight:600;"><a href="it-help.html">#AX-2847</a></div>
+            <div style="font-size:11px;color:#64748B;">VPN slow connection — London</div>
+          </div>
+          <span class="badge badge-amber">Open</span>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;">
+          <div>
+            <div style="font-size:12px;font-weight:600;"><a href="it-help.html">#AX-2791</a></div>
+            <div style="font-size:11px;color:#64748B;">GitHub Actions OIDC token issue</div>
+          </div>
+          <span class="badge badge-green">Resolved</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+<script src="_nav.js"></script>
+</body>
+</html>

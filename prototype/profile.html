@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jordan Rivera — People — Axiom Tech Intranet</title>
+  <link rel="stylesheet" href="_styles.css" />
+  <style>
+    /* Profile hero */
+    .profile-hero {
+      background: linear-gradient(135deg, #0F172A 0%, #1E3A5F 100%);
+      border-radius: 12px;
+      padding: 28px 32px;
+      color: #fff;
+      margin-bottom: 24px;
+      position: relative;
+    }
+    .profile-hero-inner { display: flex; align-items: flex-start; gap: 20px; }
+    .profile-avatar-wrap { position: relative; flex-shrink: 0; }
+    .profile-avatar-wrap .status-dot {
+      position: absolute; bottom: 4px; right: 4px;
+      width: 14px; height: 14px; border: 3px solid #0F172A;
+    }
+    .profile-name { font-size: 26px; font-weight: 700; margin-bottom: 4px; }
+    .profile-role { font-size: 14px; opacity: 0.85; margin-bottom: 8px; }
+    .profile-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .profile-meta-item { display: flex; align-items: center; gap: 5px; font-size: 12px; opacity: 0.8; }
+    .profile-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    /* Contact strip */
+    .contact-strip {
+      display: flex; gap: 24px; flex-wrap: wrap;
+      padding: 12px 16px;
+      background: #fff; border: 1px solid #E2E8F0; border-radius: 8px;
+      margin-bottom: 20px; font-size: 13px;
+    }
+    .contact-item { display: flex; align-items: center; gap: 6px; color: #0F172A; }
+    .contact-item a { color: #2563EB; text-decoration: none; }
+    .contact-item a:hover { text-decoration: underline; }
+
+    /* Profile layout */
+    .profile-layout { display: grid; grid-template-columns: 1fr 280px; gap: 20px; }
+
+    /* Expertise tags */
+    .expertise-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    /* Project badge */
+    .proj-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      border: 1px solid #E2E8F0; border-radius: 6px;
+      padding: 6px 12px; font-size: 12px;
+      background: #fff; cursor: pointer;
+    }
+
+    /* Org chart */
+    .org-chart { padding: 16px; }
+    .org-level { display: flex; justify-content: center; }
+    .org-node {
+      border: 1px solid #E2E8F0; border-radius: 8px; padding: 10px 14px;
+      background: #fff; text-align: center; font-size: 12px; min-width: 120px;
+    }
+    .org-node.highlight { border-color: #0D9488; background: #F0FDFA; }
+    .org-connector-v { width: 2px; height: 20px; background: #E2E8F0; margin: 0 auto; }
+    .org-connector-h { display: flex; align-items: flex-start; gap: 0; position: relative; margin: 0 auto; }
+    .org-children { display: flex; gap: 12px; justify-content: center; }
+
+    /* Inline people card overlay — shown as static demo */
+    .people-card-trigger {
+      position: relative; display: inline-block;
+      cursor: pointer; color: #2563EB; text-decoration: underline;
+    }
+    .people-card-popup {
+      position: absolute; top: calc(100% + 8px); left: 0;
+      z-index: 200; width: 260px;
+      background: #fff; border: 1px solid #E2E8F0; border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+      padding: 16px;
+    }
+    .people-card-popup .pc-name { font-size: 15px; font-weight: 700; margin-bottom: 2px; }
+    .people-card-popup .pc-role { font-size: 12px; color: #64748B; margin-bottom: 10px; }
+    .people-card-popup .pc-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 10px; }
+    .people-card-popup .pc-actions { display: flex; gap: 6px; }
+
+    .activity-row {
+      display: flex; gap: 10px; align-items: flex-start;
+      padding: 8px 0; border-bottom: 1px solid #E2E8F0; font-size: 12px;
+    }
+    .activity-row:last-child { border-bottom: none; }
+  </style>
+</head>
+<body>
+
+  <!-- Profile Hero -->
+  <div class="profile-hero">
+    <div class="profile-hero-inner">
+      <div class="profile-avatar-wrap">
+        <div class="avatar av-teal" style="width:80px;height:80px;font-size:28px;font-weight:800;">JR</div>
+        <div class="status-dot online"></div>
+      </div>
+      <div style="flex:1;">
+        <div class="profile-name">Jordan Rivera</div>
+        <div class="profile-role">DevOps Lead · IT Operations</div>
+        <div class="profile-meta">
+          <span class="profile-meta-item">🏢 Axiom Tech</span>
+          <span class="profile-meta-item">📍 London, UK</span>
+          <span class="profile-meta-item">🕐 GMT (UTC+0)</span>
+          <span class="profile-meta-item" style="color:#86EFAC;">● Available</span>
+        </div>
+        <div class="profile-actions">
+          <button class="btn" style="background:rgba(255,255,255,0.15);color:#fff;border-color:rgba(255,255,255,0.3);">💬 Send Message</button>
+          <button class="btn" style="background:rgba(255,255,255,0.15);color:#fff;border-color:rgba(255,255,255,0.3);">📅 Book Meeting</button>
+          <button class="btn" style="background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.7);border-color:rgba(255,255,255,0.2);">⋯ More</button>
+        </div>
+      </div>
+    </div>
+    <div style="position:absolute;top:16px;right:20px;font-size:11px;opacity:0.6;">
+      Last seen: Today, 09:58 · Working hours: Mon–Fri 08:30–17:30 GMT
+    </div>
+  </div>
+
+  <!-- Contact Strip -->
+  <div class="contact-strip">
+    <div class="contact-item">📧 <a href="mailto:j.rivera@axiomtech.io">j.rivera@axiomtech.io</a></div>
+    <div class="contact-item">💬 Slack <a href="#">@jrivera</a></div>
+    <div class="contact-item">📞 <a href="#">Ext. 2201</a></div>
+    <div class="contact-item">🌍 GMT (UTC+0) · Currently 10:24</div>
+    <div class="contact-item" style="margin-left:auto;">
+      <span class="badge badge-green">● Available</span>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tab-row">
+    <button class="tab-btn active">Overview</button>
+    <button class="tab-btn">Projects</button>
+    <button class="tab-btn">Knowledge</button>
+    <button class="tab-btn">Activity</button>
+  </div>
+
+  <div class="profile-layout">
+
+    <!-- Left: Overview -->
+    <div>
+
+      <!-- About -->
+      <div class="card" style="margin-bottom:16px;">
+        <div class="card-title" style="margin-bottom:10px;">About</div>
+        <p style="font-size:13px;color:#0F172A;line-height:1.7;margin-bottom:10px;">
+          Jordan leads the DevOps and CI/CD infrastructure for Axiom's Platform Engineering team, owning the entire deployment pipeline from developer commit to production release. With three years at Axiom and a background in network engineering, Jordan has rebuilt the company's infrastructure tooling from Jenkins to a fully automated GitHub Actions platform.
+        </p>
+        <p style="font-size:13px;color:#0F172A;line-height:1.7;">
+          Passionate about developer experience, Jordan maintains the engineering knowledge base and is the primary author of Axiom's internal runbooks and deployment guides. Outside of work, Jordan is a contributor to several open-source Kubernetes operators.
+        </p>
+      </div>
+
+      <!-- Expertise -->
+      <div class="card" style="margin-bottom:16px;">
+        <div class="card-title" style="margin-bottom:12px;">Expertise &amp; Skills</div>
+        <div class="expertise-grid">
+          <span class="tag" style="font-size:12px;padding:5px 10px;">Kubernetes</span>
+          <span class="tag" style="font-size:12px;padding:5px 10px;">CI/CD</span>
+          <span class="tag" style="font-size:12px;padding:5px 10px;">Terraform</span>
+          <span class="tag" style="font-size:12px;padding:5px 10px;">AWS</span>
+          <span class="tag" style="font-size:12px;padding:5px 10px;">Python</span>
+          <span class="tag" style="font-size:12px;padding:5px 10px;">Docker</span>
+          <span class="tag" style="font-size:12px;padding:5px 10px;">GitHub Actions</span>
+          <span class="tag" style="font-size:12px;padding:5px 10px;">Observability</span>
+          <span class="tag" style="font-size:12px;padding:5px 10px;">Datadog</span>
+          <span class="tag" style="font-size:12px;padding:5px 10px;">Helm</span>
+          <span class="tag" style="font-size:12px;padding:5px 10px;">ArgoCD</span>
+        </div>
+      </div>
+
+      <!-- Current Projects -->
+      <div class="card" style="margin-bottom:16px;">
+        <div class="card-title" style="margin-bottom:12px;">Current Projects</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <a href="project.html" class="proj-badge">
+            <span class="badge badge-blue" style="font-size:10px;">In Progress</span>
+            Project Ares — API Modernisation
+          </a>
+          <a href="#" class="proj-badge">
+            <span class="badge badge-green" style="font-size:10px;">Complete</span>
+            Platform Upgrade 2025
+          </a>
+          <a href="#" class="proj-badge">
+            <span class="badge badge-slate" style="font-size:10px;">Planning</span>
+            Observability Overhaul
+          </a>
+        </div>
+      </div>
+
+      <!-- Inline People Card DEMO -->
+      <div class="card" style="margin-bottom:16px;border-color:#DDD6FE;background:#FAFAFA;">
+        <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#7C3AED;margin-bottom:8px;">✨ Inline people card — interaction demo</div>
+        <div style="font-size:13px;color:#64748B;margin-bottom:12px;">
+          Throughout Axiom Intranet, any person's name can be hovered to reveal a quick-access card. For example, the owner of the
+          <a href="knowledge-article.html">CI/CD Pipeline guide</a> is listed as
+          <span class="people-card-trigger" onclick="toggleCard(event)">Jordan Rivera</span>.
+
+          <!-- Static demo popup -->
+          <div class="people-card-popup" id="people-popup" style="display:none;">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+              <div class="avatar avatar-md av-teal">JR</div>
+              <div>
+                <div class="pc-name">Jordan Rivera</div>
+                <div class="pc-role">DevOps Lead · IT Operations</div>
+                <div style="display:flex;align-items:center;gap:4px;font-size:11px;color:#10B981;margin-top:3px;">
+                  <span class="status-dot online" style="border:none;width:6px;height:6px;"></span> Available now
+                </div>
+              </div>
+            </div>
+            <div class="pc-tags">
+              <span class="tag">Kubernetes</span>
+              <span class="tag">CI/CD</span>
+              <span class="tag">AWS</span>
+            </div>
+            <div style="font-size:11px;color:#94A3B8;margin-bottom:10px;">London, UK · GMT · Working hours 08:30–17:30</div>
+            <div class="pc-actions">
+              <a href="profile.html" class="btn btn-primary btn-sm">View profile</a>
+              <button class="btn btn-secondary btn-sm">💬 Message</button>
+            </div>
+          </div>
+        </div>
+        <div style="font-size:11px;color:#94A3B8;">Click the name above to toggle the inline people card.</div>
+      </div>
+
+      <!-- Reports to / Direct reports -->
+      <div class="card" style="margin-bottom:16px;">
+        <div class="card-title" style="margin-bottom:12px;">Reporting Structure</div>
+
+        <div style="font-size:11px;font-weight:600;color:#94A3B8;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px;">Reports to</div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+          <div class="avatar avatar-sm av-slate">PT</div>
+          <div>
+            <div style="font-size:13px;font-weight:600;"><a href="#">Priya Tharmalingam</a></div>
+            <div style="font-size:11px;color:#64748B;">Head of IT Operations</div>
+          </div>
+          <button class="btn btn-secondary btn-sm" style="margin-left:auto;">View profile</button>
+        </div>
+
+        <div style="font-size:11px;font-weight:600;color:#94A3B8;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px;">Direct reports</div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div class="avatar avatar-sm av-green">TM</div>
+            <div>
+              <div style="font-size:13px;font-weight:600;"><a href="#">Tom Mitchell</a></div>
+              <div style="font-size:11px;color:#64748B;">IT Support Analyst</div>
+            </div>
+            <button class="btn btn-ghost btn-sm" style="margin-left:auto;">→</button>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div class="avatar avatar-sm av-amber">FN</div>
+            <div>
+              <div style="font-size:13px;font-weight:600;"><a href="#">Fatima Ndiaye</div>
+              <div style="font-size:11px;color:#64748B;">Cloud Infrastructure Engineer</div>
+            </div>
+            <button class="btn btn-ghost btn-sm" style="margin-left:auto;">→</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Activity -->
+      <div class="card">
+        <div class="card-title" style="margin-bottom:12px;">Recent Activity</div>
+        <div class="activity-row">
+          <div style="font-size:16px;flex-shrink:0;">📄</div>
+          <div>
+            <div style="font-weight:500;">Updated <a href="knowledge-article.html">CI/CD Deployment Pipeline guide</a></div>
+            <div style="color:#94A3B8;margin-top:2px;">Today, 09:42 · Knowledge Base</div>
+          </div>
+        </div>
+        <div class="activity-row">
+          <div style="font-size:16px;flex-shrink:0;">✅</div>
+          <div>
+            <div style="font-weight:500;">Completed IT provisioning tasks for Sam Patel</div>
+            <div style="color:#94A3B8;margin-top:2px;">Yesterday, 16:10 · Onboarding</div>
+          </div>
+        </div>
+        <div class="activity-row">
+          <div style="font-size:16px;flex-shrink:0;">📢</div>
+          <div>
+            <div style="font-weight:500;">Posted: <a href="#">Platform Upgrade 2025 — Node.js 22 migration complete</a></div>
+            <div style="color:#94A3B8;margin-top:2px;">8 Mar 2026 · Company news</div>
+          </div>
+        </div>
+        <div class="activity-row">
+          <div style="font-size:16px;flex-shrink:0;">🎫</div>
+          <div>
+            <div style="font-weight:500;">Resolved <a href="it-help.html">#AX-2801 — GitHub Actions pipeline failing on staging</a></div>
+            <div style="color:#94A3B8;margin-top:2px;">5 Mar 2026 · IT Tickets</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Right sidebar -->
+    <div>
+
+      <!-- Org chart mini -->
+      <div class="card" style="margin-bottom:16px;">
+        <div class="card-title" style="margin-bottom:14px;">Org Chart</div>
+        <div class="org-chart">
+          <!-- CITO level -->
+          <div class="org-level">
+            <div class="org-node">
+              <div class="avatar avatar-xs av-slate" style="margin:0 auto 4px;">RS</div>
+              <div style="font-weight:600;font-size:11px;">Ryan Singh</div>
+              <div style="font-size:10px;color:#94A3B8;">CIT Officer</div>
+            </div>
+          </div>
+          <div class="org-connector-v"></div>
+          <!-- Priya level -->
+          <div class="org-level">
+            <div class="org-node">
+              <div class="avatar avatar-xs av-slate" style="margin:0 auto 4px;">PT</div>
+              <div style="font-weight:600;font-size:11px;">Priya Tharmalingam</div>
+              <div style="font-size:10px;color:#94A3B8;">Head of IT Ops</div>
+            </div>
+          </div>
+          <div class="org-connector-v"></div>
+          <!-- Jordan level (highlighted) -->
+          <div class="org-level">
+            <div class="org-node highlight">
+              <div class="avatar avatar-xs av-teal" style="margin:0 auto 4px;">JR</div>
+              <div style="font-weight:700;font-size:11px;color:#0D9488;">Jordan Rivera</div>
+              <div style="font-size:10px;color:#0D9488;">DevOps Lead</div>
+            </div>
+          </div>
+          <div class="org-connector-v"></div>
+          <!-- Direct reports level -->
+          <div class="org-children">
+            <div class="org-node">
+              <div class="avatar avatar-xs av-green" style="margin:0 auto 4px;">TM</div>
+              <div style="font-weight:600;font-size:11px;">Tom Mitchell</div>
+              <div style="font-size:10px;color:#94A3B8;">IT Support</div>
+            </div>
+            <div class="org-node">
+              <div class="avatar avatar-xs av-amber" style="margin:0 auto 4px;">FN</div>
+              <div style="font-weight:600;font-size:11px;">Fatima Ndiaye</div>
+              <div style="font-size:10px;color:#94A3B8;">Cloud Infra</div>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:10px;text-align:center;"><a href="#" style="font-size:11px;color:#2563EB;">View full org chart →</a></div>
+      </div>
+
+      <!-- People also viewed -->
+      <div class="card" style="margin-bottom:16px;">
+        <div class="card-title" style="margin-bottom:12px;">People also viewed</div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div class="avatar avatar-sm av-blue">AJ</div>
+            <div style="flex:1;">
+              <div style="font-size:12px;font-weight:600;"><a href="#">Alex Johnson</a></div>
+              <div style="font-size:11px;color:#64748B;">Senior Backend Engineer</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div class="avatar avatar-sm av-orange">MO</div>
+            <div style="flex:1;">
+              <div style="font-size:12px;font-weight:600;"><a href="#">Marcus Okafor</a></div>
+              <div style="font-size:11px;color:#64748B;">Senior PM</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div class="avatar avatar-sm av-pink">CF</div>
+            <div style="flex:1;">
+              <div style="font-size:12px;font-weight:600;"><a href="#">Claire Fontaine</a></div>
+              <div style="font-size:11px;color:#64748B;">HR Business Partner</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Articles by Jordan -->
+      <div class="card">
+        <div class="card-title" style="margin-bottom:10px;">📚 Articles by Jordan</div>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <a href="knowledge-article.html" style="font-size:12px;color:#2563EB;padding:5px 0;border-bottom:1px solid #E2E8F0;display:block;">Configuring the CI/CD Deployment Pipeline</a>
+          <a href="#" style="font-size:12px;color:#2563EB;padding:5px 0;border-bottom:1px solid #E2E8F0;display:block;">GitHub Actions Secrets &amp; Environment Variables</a>
+          <a href="#" style="font-size:12px;color:#2563EB;padding:5px 0;border-bottom:1px solid #E2E8F0;display:block;">Kubernetes Cluster Runbook</a>
+          <a href="#" style="font-size:12px;color:#2563EB;padding:5px 0;display:block;">Datadog Integration Guide</a>
+        </div>
+        <div style="margin-top:8px;"><a href="#" style="font-size:11px;color:#64748B;">View all 12 articles →</a></div>
+      </div>
+    </div>
+
+  </div>
+
+<script src="_nav.js"></script>
+<script>
+function toggleCard(e) {
+  e.stopPropagation();
+  const popup = document.getElementById('people-popup');
+  popup.style.display = popup.style.display === 'none' ? 'block' : 'none';
+}
+document.addEventListener('click', function() {
+  const popup = document.getElementById('people-popup');
+  if (popup) popup.style.display = 'none';
+});
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>

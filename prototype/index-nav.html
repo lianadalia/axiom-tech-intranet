@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prototype Index — Axiom Tech Intranet</title>
+  <link rel="stylesheet" href="_styles.css" />
+  <style>
+    body { background: #F1F5F9; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    .wrapper { max-width: 900px; margin: 0 auto; padding: 40px 24px; }
+    .hero {
+      background: linear-gradient(135deg, #0F172A 0%, #2563EB 100%);
+      border-radius: 16px;
+      padding: 36px 40px;
+      color: #fff;
+      margin-bottom: 32px;
+    }
+    .hero-logo { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .hero-logo-icon { width: 44px; height: 44px; background: rgba(255,255,255,0.2); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 800; }
+    .hero h1 { font-size: 28px; font-weight: 700; margin-bottom: 6px; }
+    .hero p { font-size: 14px; opacity: 0.8; max-width: 560px; line-height: 1.6; }
+    .hero-meta { display: flex; gap: 20px; margin-top: 20px; font-size: 12px; opacity: 0.7; flex-wrap: wrap; }
+
+    .screens-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .screen-card {
+      background: #fff;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      overflow: hidden;
+      transition: box-shadow 0.2s, transform 0.15s;
+      text-decoration: none;
+      color: #0F172A;
+      display: flex; flex-direction: column;
+    }
+    .screen-card:hover {
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+      transform: translateY(-2px);
+      text-decoration: none;
+    }
+    .screen-card-top {
+      height: 6px;
+    }
+    .screen-card-body { padding: 18px 20px; flex: 1; }
+    .screen-number { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #94A3B8; margin-bottom: 6px; }
+    .screen-name { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+    .screen-file { font-size: 11px; font-family: monospace; color: #2563EB; background: #EFF6FF; padding: 2px 6px; border-radius: 4px; display: inline-block; margin-bottom: 8px; }
+    .screen-desc { font-size: 12px; color: #64748B; line-height: 1.5; }
+    .screen-personas { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 10px; }
+    .screen-card-footer {
+      padding: 10px 20px;
+      border-top: 1px solid #F1F5F9;
+      background: #FAFBFC;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .open-link { font-size: 12px; font-weight: 600; color: #2563EB; }
+
+    .shared-files { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px; }
+    .shared-file-card {
+      background: #fff;
+      border: 1px solid #E2E8F0;
+      border-radius: 8px;
+      padding: 12px 14px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .shared-file-icon { font-size: 20px; }
+    .shared-file-name { font-size: 12px; font-weight: 700; font-family: monospace; color: #0F172A; }
+    .shared-file-desc { font-size: 11px; color: #64748B; }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+
+    <!-- Hero -->
+    <div class="hero">
+      <div class="hero-logo">
+        <div class="hero-logo-icon">A</div>
+        <div>
+          <div style="font-size:18px;font-weight:700;">Axiom Tech Intranet</div>
+          <div style="font-size:12px;opacity:0.65;">HTML Prototype — Design System</div>
+        </div>
+      </div>
+      <h1>Prototype Index</h1>
+      <p>A high-fidelity HTML prototype for the Axiom Tech Intranet redesign project. 8 screens covering the priority surfaces identified in the research, information architecture, and persona documents.</p>
+      <div class="hero-meta">
+        <span>📅 Based on IA v1.0 — 11 March 2026</span>
+        <span>🔬 4 personas: Alex · Jordan · Marcus · Claire</span>
+        <span>📄 8 screens + shared design system</span>
+      </div>
+    </div>
+
+    <!-- Screens grid -->
+    <div style="font-size:14px;font-weight:700;margin-bottom:14px;color:#0F172A;">All 8 screens</div>
+    <div class="screens-grid">
+
+      <a href="index.html" class="screen-card">
+        <div class="screen-card-top" style="background:linear-gradient(90deg,#2563EB,#4338CA);"></div>
+        <div class="screen-card-body">
+          <div class="screen-number">Screen 1 — Priority 1</div>
+          <div class="screen-name">🏠 Personalised Home Dashboard</div>
+          <div class="screen-file">index.html</div>
+          <div class="screen-desc">Alex Johnson's personalised developer dashboard. Includes Quick Actions, My Projects with progress bars, Recent Docs, Company Pulse, My Team, Upcoming calendar, and IT status banner.</div>
+          <div class="screen-personas">
+            <span class="badge badge-blue" style="font-size:10px;">Alex (Developer)</span>
+          </div>
+        </div>
+        <div class="screen-card-footer">
+          <span style="font-size:11px;color:#64748B;">4 sections · Widget grid · IT alert banner</span>
+          <span class="open-link">Open →</span>
+        </div>
+      </a>
+
+      <a href="search.html" class="screen-card">
+        <div class="screen-card-top" style="background:linear-gradient(90deg,#0D9488,#2563EB);"></div>
+        <div class="screen-card-body">
+          <div class="screen-number">Screen 2 — Priority 2</div>
+          <div class="screen-name">🔍 Global Search Results</div>
+          <div class="screen-file">search.html</div>
+          <div class="screen-desc">Search results for "deployment pipeline". Shows grouped results by content type (KB, Projects, People, Tickets), faceted filters sidebar, result card anatomy with freshness signals, and Did you mean? / Recent searches panel.</div>
+          <div class="screen-personas">
+            <span class="badge badge-blue" style="font-size:10px;">Alex</span>
+            <span class="badge badge-teal" style="font-size:10px;">Jordan</span>
+            <span class="badge badge-orange" style="font-size:10px;">All users</span>
+          </div>
+        </div>
+        <div class="screen-card-footer">
+          <span style="font-size:11px;color:#64748B;">42 results · 4 content types · Filter rail</span>
+          <span class="open-link">Open →</span>
+        </div>
+      </a>
+
+      <a href="it-help.html" class="screen-card">
+        <div class="screen-card-top" style="background:linear-gradient(90deg,#1E3A5F,#2563EB);"></div>
+        <div class="screen-card-body">
+          <div class="screen-number">Screen 3 — Priority 3</div>
+          <div class="screen-name">💻 IT Help + Raise a Ticket</div>
+          <div class="screen-file">it-help.html</div>
+          <div class="screen-desc">IT Help home with system status banner (green / degraded), 6 self-service tiles, common issues accordion, and full Raise a Ticket form with category, priority, auto-populated device, SLA info box, and ticket submitted success state.</div>
+          <div class="screen-personas">
+            <span class="badge badge-teal" style="font-size:10px;">Jordan (IT)</span>
+            <span class="badge badge-orange" style="font-size:10px;">All employees</span>
+          </div>
+        </div>
+        <div class="screen-card-footer">
+          <span style="font-size:11px;color:#64748B;">Self-service + form + SLA + success state</span>
+          <span class="open-link">Open →</span>
+        </div>
+      </a>
+
+      <a href="knowledge-article.html" class="screen-card">
+        <div class="screen-card-top" style="background:linear-gradient(90deg,#0F172A,#4338CA);"></div>
+        <div class="screen-card-body">
+          <div class="screen-number">Screen 4 — Priority 4</div>
+          <div class="screen-name">📚 Knowledge Base Article</div>
+          <div class="screen-file">knowledge-article.html</div>
+          <div class="screen-desc">Full KB article: "Configuring the CI/CD Deployment Pipeline". Features TOC sidebar, ownership strip, status badge, action bar, rich article body with code blocks and YAML, troubleshooting section, related articles, and sticky edit bar.</div>
+          <div class="screen-personas">
+            <span class="badge badge-blue" style="font-size:10px;">Alex</span>
+            <span class="badge badge-teal" style="font-size:10px;">Jordan</span>
+          </div>
+        </div>
+        <div class="screen-card-footer">
+          <span style="font-size:11px;color:#64748B;">4 steps · 3 code blocks · Troubleshooting</span>
+          <span class="open-link">Open →</span>
+        </div>
+      </a>
+
+      <a href="onboarding.html" class="screen-card">
+        <div class="screen-card-top" style="background:linear-gradient(90deg,#4338CA,#7C3AED);"></div>
+        <div class="screen-card-body">
+          <div class="screen-number">Screen 5 — Priority 5</div>
+          <div class="screen-name">🚀 Onboarding Dashboard</div>
+          <div class="screen-file">onboarding.html</div>
+          <div class="screen-desc">Sam Patel's new joiner dashboard (Day 3). Shows progress bar (40%), 3-column task board (IT / HR / Your Actions), 30/60/90 day milestones, team intro cards with "Book call" buttons, buddy card, and week-1 check-in prompt.</div>
+          <div class="screen-personas">
+            <span class="badge badge-purple" style="font-size:10px;">Sam (New joiner)</span>
+            <span class="badge badge-pink" style="font-size:10px;">Claire (HR)</span>
+          </div>
+        </div>
+        <div class="screen-card-footer">
+          <span style="font-size:11px;color:#64748B;">Multi-party workflow · 3 milestones · Buddy card</span>
+          <span class="open-link">Open →</span>
+        </div>
+      </a>
+
+      <a href="profile.html" class="screen-card">
+        <div class="screen-card-top" style="background:linear-gradient(90deg,#0D9488,#059669);"></div>
+        <div class="screen-card-body">
+          <div class="screen-number">Screen 6 — Priority 6</div>
+          <div class="screen-name">👥 Employee Profile</div>
+          <div class="screen-file">profile.html</div>
+          <div class="screen-desc">Jordan Rivera's full profile. Hero with status, contact strip, tabs, expertise tags, projects, org chart mini-view, direct reports, recent activity, and a live demo of the inline people card (click the name to trigger).</div>
+          <div class="screen-personas">
+            <span class="badge badge-blue" style="font-size:10px;">Alex (finding people)</span>
+            <span class="badge badge-orange" style="font-size:10px;">Marcus</span>
+          </div>
+        </div>
+        <div class="screen-card-footer">
+          <span style="font-size:11px;color:#64748B;">Inline people card demo · Org chart · Activity</span>
+          <span class="open-link">Open →</span>
+        </div>
+      </a>
+
+      <a href="project.html" class="screen-card">
+        <div class="screen-card-top" style="background:linear-gradient(90deg,#0F172A,#2563EB);"></div>
+        <div class="screen-card-body">
+          <div class="screen-number">Screen 7 — Priority 7</div>
+          <div class="screen-name">📊 Project Page</div>
+          <div class="screen-file">project.html</div>
+          <div class="screen-desc">Project Ares — API Modernisation Programme. Features hero with metadata bar, Jira live embed panel with 3 epics and progress bars, decision log table, milestone tracker, stakeholder one-pager grid, activity feed, and risk register.</div>
+          <div class="screen-personas">
+            <span class="badge badge-orange" style="font-size:10px;">Marcus (PM)</span>
+            <span class="badge badge-blue" style="font-size:10px;">Alex</span>
+          </div>
+        </div>
+        <div class="screen-card-footer">
+          <span style="font-size:11px;color:#64748B;">Jira embed · Decision log · 3 risks</span>
+          <span class="open-link">Open →</span>
+        </div>
+      </a>
+
+      <a href="hr-policies.html" class="screen-card">
+        <div class="screen-card-top" style="background:linear-gradient(90deg,#DC2626,#7C3AED);"></div>
+        <div class="screen-card-body">
+          <div class="screen-number">Screen 8 — Priority 8</div>
+          <div class="screen-name">📋 HR Policy Library + Policy Doc</div>
+          <div class="screen-file">hr-policies.html</div>
+          <div class="screen-desc">Two states: (A) Policy library with search, category tabs, and 9 policy cards showing acknowledgement status. (B) Information Security Policy v4.1 with full content, data classification table, acknowledgement amber banner (interactive), and version history.</div>
+          <div class="screen-personas">
+            <span class="badge badge-pink" style="font-size:10px;">Claire (HR)</span>
+            <span class="badge badge-orange" style="font-size:10px;">All employees</span>
+          </div>
+        </div>
+        <div class="screen-card-footer">
+          <span style="font-size:11px;color:#64748B;">Acknowledge flow · Version history · 9 policies</span>
+          <span class="open-link">Open →</span>
+        </div>
+      </a>
+
+    </div>
+
+    <!-- Shared files -->
+    <div style="font-size:14px;font-weight:700;margin: 28px 0 14px;color:#0F172A;">Shared files</div>
+    <div class="shared-files">
+      <div class="shared-file-card">
+        <span class="shared-file-icon">🎨</span>
+        <div>
+          <div class="shared-file-name">_styles.css</div>
+          <div class="shared-file-desc">Complete design system stylesheet — tokens, layout, all components, utilities</div>
+        </div>
+      </div>
+      <div class="shared-file-card">
+        <span class="shared-file-icon">⚡</span>
+        <div>
+          <div class="shared-file-name">_nav.js</div>
+          <div class="shared-file-desc">Injects top navbar + left sidebar on every page. Auto-detects active state. Keyboard shortcut Ctrl+K.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Design tokens reference -->
+    <div style="margin-top:24px;" class="card">
+      <div style="font-size:14px;font-weight:700;margin-bottom:14px;">Design token reference</div>
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:14px;">
+        <div style="text-align:center;">
+          <div style="width:100%;height:40px;border-radius:6px;background:#2563EB;"></div>
+          <div style="font-size:10px;color:#64748B;margin-top:4px;">Primary<br/>#2563EB</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="width:100%;height:40px;border-radius:6px;background:#0F172A;"></div>
+          <div style="font-size:10px;color:#64748B;margin-top:4px;">Secondary<br/>#0F172A</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="width:100%;height:40px;border-radius:6px;background:#10B981;"></div>
+          <div style="font-size:10px;color:#64748B;margin-top:4px;">Success<br/>#10B981</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="width:100%;height:40px;border-radius:6px;background:#F59E0B;"></div>
+          <div style="font-size:10px;color:#64748B;margin-top:4px;">Warning<br/>#F59E0B</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="width:100%;height:40px;border-radius:6px;background:#EF4444;"></div>
+          <div style="font-size:10px;color:#64748B;margin-top:4px;">Error<br/>#EF4444</div>
+        </div>
+      </div>
+      <div style="font-size:12px;color:#64748B;">Layout: Fixed navbar 60px · Fixed sidebar 240px · Main content 24px padding · System font stack</div>
+    </div>
+
+    <div style="text-align:center;margin-top:32px;font-size:12px;color:#94A3B8;">
+      Axiom Tech Intranet Prototype · Based on research documents 01–06 · March 2026
+    </div>
+
+  </div>
+</body>
+</html>

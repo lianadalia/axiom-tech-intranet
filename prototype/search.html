@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Search — Axiom Tech Intranet</title>
+  <link rel="stylesheet" href="_styles.css" />
+  <style>
+    .search-hero {
+      background: linear-gradient(135deg, #0F172A 0%, #1E3A5F 100%);
+      border-radius: 12px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+    }
+    .search-hero h1 { color: #fff; font-size: 18px; font-weight: 600; margin-bottom: 14px; }
+    .search-hero-input-wrap { position: relative; }
+    .search-hero-input {
+      width: 100%;
+      height: 48px;
+      background: rgba(255,255,255,0.95);
+      border: none;
+      border-radius: 10px;
+      padding: 0 16px 0 44px;
+      font-size: 15px;
+      color: #0F172A;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      outline: none;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+    }
+    .search-hero-icon {
+      position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+      font-size: 18px; color: #64748B;
+    }
+    .scope-tabs {
+      display: flex; gap: 4px; margin-top: 12px;
+    }
+    .scope-tab {
+      padding: 5px 14px;
+      border-radius: 100px;
+      font-size: 12px; font-weight: 500;
+      border: 1px solid rgba(255,255,255,0.3);
+      color: rgba(255,255,255,0.7);
+      background: transparent; cursor: pointer;
+      transition: all 0.15s;
+    }
+    .scope-tab.active {
+      background: #fff; color: #0F172A; border-color: #fff;
+    }
+    .scope-tab:hover { background: rgba(255,255,255,0.15); color: #fff; }
+
+    .search-layout {
+      display: grid;
+      grid-template-columns: 220px 1fr 260px;
+      gap: 20px;
+    }
+
+    /* Filters sidebar */
+    .filter-panel { flex-shrink: 0; }
+    .filter-group { margin-bottom: 20px; }
+    .filter-title {
+      font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.07em; color: #94A3B8;
+      margin-bottom: 8px;
+    }
+    .filter-option {
+      display: flex; align-items: center; gap: 8px;
+      padding: 5px 0; font-size: 13px; color: #0F172A; cursor: pointer;
+    }
+    .filter-option input[type="checkbox"] { accent-color: #2563EB; }
+    .filter-count { margin-left: auto; font-size: 11px; color: #94A3B8; }
+    .date-input { width: 100%; margin-bottom: 6px; }
+
+    /* Result cards */
+    .results-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .results-count { font-size: 20px; font-weight: 700; }
+    .results-meta { font-size: 13px; color: #64748B; }
+
+    .result-section { margin-bottom: 28px; }
+    .result-section-header {
+      display: flex; align-items: center; gap: 8px;
+      margin-bottom: 12px; padding-bottom: 8px;
+      border-bottom: 1px solid #E2E8F0;
+    }
+    .result-section-title { font-size: 14px; font-weight: 700; }
+    .result-section-count { font-size: 12px; color: #64748B; }
+    .result-section-more { margin-left: auto; font-size: 12px; color: #2563EB; cursor: pointer; }
+
+    .result-card {
+      border: 1px solid #E2E8F0;
+      border-radius: 8px;
+      padding: 14px 16px;
+      background: #fff;
+      margin-bottom: 10px;
+      transition: box-shadow 0.15s;
+      cursor: pointer;
+    }
+    .result-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.08); border-color: #2563EB; }
+    .result-card-header { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
+    .result-title { font-size: 14px; font-weight: 600; color: #0F172A; line-height: 1.3; }
+    .result-title mark { background: #FEF08A; color: #0F172A; border-radius: 2px; padding: 0 1px; }
+    .result-breadcrumb { font-size: 11px; color: #94A3B8; margin-bottom: 5px; }
+    .result-excerpt { font-size: 12px; color: #64748B; line-height: 1.5; }
+    .result-excerpt mark { background: #FEF08A; color: #0F172A; border-radius: 2px; }
+    .result-footer {
+      display: flex; align-items: center; gap: 10px;
+      margin-top: 8px; font-size: 11px; color: #94A3B8;
+    }
+    .result-footer .sep { color: #E2E8F0; }
+
+    .ticket-row {
+      display: flex; align-items: center; gap: 12px;
+      padding: 10px 0; border-bottom: 1px solid #E2E8F0;
+    }
+    .ticket-row:last-child { border-bottom: none; }
+    .ticket-id { font-family: monospace; font-size: 12px; font-weight: 600; color: #64748B; }
+
+    /* Right panel */
+    .suggestions-panel { }
+    .suggestion-item {
+      display: flex; align-items: center; gap: 8px;
+      padding: 7px 0; font-size: 13px; border-bottom: 1px solid #E2E8F0;
+      cursor: pointer; color: #2563EB;
+    }
+    .suggestion-item:last-child { border-bottom: none; }
+    .recent-search {
+      display: flex; align-items: center; gap: 8px;
+      padding: 6px 0; font-size: 12px; color: #64748B;
+      border-bottom: 1px solid #E2E8F0; cursor: pointer;
+    }
+    .recent-search:hover { color: #0F172A; }
+    .recent-search:last-child { border-bottom: none; }
+  </style>
+</head>
+<body>
+
+  <!-- Search Hero -->
+  <div class="search-hero">
+    <h1>Search Axiom Intranet</h1>
+    <div class="search-hero-input-wrap">
+      <span class="search-hero-icon">🔍</span>
+      <input class="search-hero-input" type="text" value="deployment pipeline" id="search-input" />
+    </div>
+    <div class="scope-tabs">
+      <button class="scope-tab active">All results</button>
+      <button class="scope-tab">Docs &amp; KB</button>
+      <button class="scope-tab">People</button>
+      <button class="scope-tab">Projects</button>
+      <button class="scope-tab">IT Tickets</button>
+      <button class="scope-tab">Policies</button>
+    </div>
+  </div>
+
+  <div class="search-layout">
+
+    <!-- Filters -->
+    <div class="filter-panel">
+      <div class="card p-0" style="padding:16px;">
+        <div style="font-size:13px;font-weight:700;margin-bottom:14px;">Filters</div>
+
+        <div class="filter-group">
+          <div class="filter-title">Content type</div>
+          <label class="filter-option"><input type="checkbox" checked /> Knowledge Base <span class="filter-count">8</span></label>
+          <label class="filter-option"><input type="checkbox" checked /> Projects <span class="filter-count">5</span></label>
+          <label class="filter-option"><input type="checkbox" checked /> People <span class="filter-count">3</span></label>
+          <label class="filter-option"><input type="checkbox" checked /> IT Tickets <span class="filter-count">4</span></label>
+          <label class="filter-option"><input type="checkbox" /> News &amp; Comms <span class="filter-count">7</span></label>
+          <label class="filter-option"><input type="checkbox" /> HR Policies <span class="filter-count">2</span></label>
+          <label class="filter-option"><input type="checkbox" /> Confluence <span class="filter-count">13</span></label>
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-title">Section / Team</div>
+          <label class="filter-option"><input type="checkbox" checked /> Engineering</label>
+          <label class="filter-option"><input type="checkbox" /> DevOps</label>
+          <label class="filter-option"><input type="checkbox" /> Platform Team</label>
+          <label class="filter-option"><input type="checkbox" /> Security</label>
+          <label class="filter-option"><input type="checkbox" /> IT Ops</label>
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-title">Date range</div>
+          <input type="date" class="form-input date-input" style="font-size:11px;" value="2025-01-01" />
+          <input type="date" class="form-input date-input" style="font-size:11px;" value="2026-03-11" />
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-title">Status</div>
+          <label class="filter-option"><input type="checkbox" checked /> Current</label>
+          <label class="filter-option"><input type="checkbox" /> In Review</label>
+          <label class="filter-option"><input type="checkbox" /> Outdated</label>
+          <label class="filter-option"><input type="checkbox" /> Archived</label>
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-title">Owner</div>
+          <label class="filter-option"><input type="checkbox" /> Jordan Rivera</label>
+          <label class="filter-option"><input type="checkbox" /> Alex Johnson</label>
+          <label class="filter-option"><input type="checkbox" /> Sam Patel</label>
+        </div>
+
+        <button class="btn btn-secondary w-full" style="font-size:12px;justify-content:center;">Clear all filters</button>
+      </div>
+    </div>
+
+    <!-- Results -->
+    <div>
+      <div class="results-header">
+        <div>
+          <div class="results-count">42 results</div>
+          <div class="results-meta">for "<strong>deployment pipeline</strong>" · 0.32 seconds</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span style="font-size:12px;color:#64748B;">Sort by:</span>
+          <select class="form-select" style="width:140px;font-size:12px;padding:6px 10px;">
+            <option>Relevance</option>
+            <option>Last updated</option>
+            <option>Most viewed</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- KB Results -->
+      <div class="result-section">
+        <div class="result-section-header">
+          <span style="font-size:16px;">📚</span>
+          <span class="result-section-title">Knowledge Base</span>
+          <span class="result-section-count">8 results</span>
+          <span class="result-section-more">Show all 8 →</span>
+        </div>
+
+        <div class="result-card" onclick="window.location='knowledge-article.html'">
+          <div class="result-card-header">
+            <div style="flex:1;">
+              <div class="result-breadcrumb">Knowledge Base › Engineering › DevOps &amp; CI/CD</div>
+              <div class="result-title">Configuring the CI/CD <mark>Deployment Pipeline</mark></div>
+            </div>
+            <span class="badge badge-green">✓ Up to date</span>
+          </div>
+          <div class="result-excerpt">This guide covers the end-to-end configuration of the Axiom <mark>deployment pipeline</mark> using GitHub Actions, including environment variables, secret management, and rollback procedures for production environments.</div>
+          <div class="result-footer">
+            <div class="avatar avatar-xs av-teal">JR</div>
+            <span>Jordan Rivera</span>
+            <span class="sep">·</span>
+            <span>Updated 14 Jan 2025</span>
+            <span class="sep">·</span>
+            <span>v3.2</span>
+            <span class="sep">·</span>
+            <span>847 views</span>
+          </div>
+        </div>
+
+        <div class="result-card">
+          <div class="result-card-header">
+            <div style="flex:1;">
+              <div class="result-breadcrumb">Knowledge Base › Engineering › DevOps &amp; CI/CD</div>
+              <div class="result-title">GitHub Actions Secrets &amp; <mark>Pipeline</mark> Environment Variables</div>
+            </div>
+            <span class="badge badge-green">✓ Up to date</span>
+          </div>
+          <div class="result-excerpt">Reference guide for all environment variables and secrets used in the CI/CD <mark>pipeline</mark>. Covers GitHub Actions secrets, HashiCorp Vault integration, and per-environment configuration matrices.</div>
+          <div class="result-footer">
+            <div class="avatar avatar-xs av-teal">JR</div>
+            <span>Jordan Rivera</span>
+            <span class="sep">·</span>
+            <span>Updated 3 Feb 2025</span>
+            <span class="sep">·</span>
+            <span>v2.0</span>
+          </div>
+        </div>
+
+        <div class="result-card">
+          <div class="result-card-header">
+            <div style="flex:1;">
+              <div class="result-breadcrumb">Knowledge Base › Engineering › Runbooks</div>
+              <div class="result-title">Production <mark>Deployment</mark> Runbook — API Gateway</div>
+            </div>
+            <span class="badge badge-amber">⚠ Needs review</span>
+          </div>
+          <div class="result-excerpt">Step-by-step runbook for executing a production <mark>deployment</mark> of the API Gateway service. Last verified against the v2.x <mark>pipeline</mark> — confirm compatibility before use on v3.</div>
+          <div class="result-footer">
+            <div class="avatar avatar-xs av-blue">AJ</div>
+            <span>Alex Johnson</span>
+            <span class="sep">·</span>
+            <span>Updated 18 Oct 2024</span>
+            <span class="sep">·</span>
+            <span>⚠ Review due Jul 2024 — overdue</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project Results -->
+      <div class="result-section">
+        <div class="result-section-header">
+          <span style="font-size:16px;">📊</span>
+          <span class="result-section-title">Projects</span>
+          <span class="result-section-count">5 results</span>
+          <span class="result-section-more">Show all 5 →</span>
+        </div>
+
+        <div class="result-card" onclick="window.location='project.html'">
+          <div class="result-card-header">
+            <div style="flex:1;">
+              <div class="result-title">Project Ares — API Modernisation Programme</div>
+              <div style="font-size:12px;color:#64748B;margin-top:3px;">Phase 2: Build · Sprint 12 of 20</div>
+            </div>
+            <span class="badge badge-blue">In Progress</span>
+          </div>
+          <div class="result-excerpt">Modernising the Axiom API layer, including a full rebuild of the API Gateway, Auth Service, and Data Migration tooling. The <mark>deployment pipeline</mark> is a key deliverable in Phase 2.</div>
+          <div class="result-footer">
+            <div class="avatar avatar-xs av-orange">MO</div>
+            <span>Lead: Marcus Okafor</span>
+            <span class="sep">·</span>
+            <span>Updated today</span>
+          </div>
+        </div>
+
+        <div class="result-card">
+          <div class="result-card-header">
+            <div style="flex:1;">
+              <div class="result-title">Platform Upgrade 2025 — CI/CD Overhaul</div>
+              <div style="font-size:12px;color:#64748B;margin-top:3px;">Phase 3: Complete · Closed Dec 2024</div>
+            </div>
+            <span class="badge badge-green">Complete</span>
+          </div>
+          <div class="result-excerpt">Full replacement of the legacy Jenkins-based <mark>deployment pipeline</mark> with GitHub Actions. All services migrated. Post-project review and runbooks published.</div>
+          <div class="result-footer">
+            <div class="avatar avatar-xs av-teal">JR</div>
+            <span>Lead: Jordan Rivera</span>
+            <span class="sep">·</span>
+            <span>Closed 18 Dec 2024</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- People Results -->
+      <div class="result-section">
+        <div class="result-section-header">
+          <span style="font-size:16px;">👥</span>
+          <span class="result-section-title">People</span>
+          <span class="result-section-count">3 results</span>
+          <span class="result-section-more">Show all 3 →</span>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div class="result-card" onclick="window.location='profile.html'">
+            <div style="display:flex;gap:12px;align-items:center;">
+              <div class="avatar avatar-md av-teal">JR</div>
+              <div style="flex:1;">
+                <div style="font-size:14px;font-weight:600;">Jordan Rivera</div>
+                <div style="font-size:12px;color:#64748B;">DevOps Lead · IT Operations</div>
+                <div style="margin-top:5px;display:flex;gap:4px;flex-wrap:wrap;">
+                  <span class="tag">CI/CD</span>
+                  <span class="tag">Kubernetes</span>
+                  <span class="tag">GitHub Actions</span>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:4px;font-size:11px;color:#10B981;flex-shrink:0;">
+                <span class="status-dot online" style="border:none;"></span> Available
+              </div>
+            </div>
+          </div>
+
+          <div class="result-card">
+            <div style="display:flex;gap:12px;align-items:center;">
+              <div class="avatar avatar-md av-blue">AJ</div>
+              <div style="flex:1;">
+                <div style="font-size:14px;font-weight:600;">Alex Johnson</div>
+                <div style="font-size:12px;color:#64748B;">Senior Backend Engineer · Platform Eng</div>
+                <div style="margin-top:5px;display:flex;gap:4px;flex-wrap:wrap;">
+                  <span class="tag">API Design</span>
+                  <span class="tag">Node.js</span>
+                  <span class="tag">Docker</span>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:4px;font-size:11px;color:#10B981;flex-shrink:0;">
+                <span class="status-dot online" style="border:none;"></span> Available
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- IT Tickets Results -->
+      <div class="result-section">
+        <div class="result-section-header">
+          <span style="font-size:16px;">🎫</span>
+          <span class="result-section-title">IT Tickets</span>
+          <span class="result-section-count">4 results</span>
+          <span class="result-section-more">Show all 4 →</span>
+        </div>
+
+        <div class="card p-0" style="padding:0 16px;">
+          <div class="ticket-row">
+            <span class="ticket-id">#AX-2801</span>
+            <div style="flex:1;">
+              <div style="font-size:13px;font-weight:500;"><a href="it-help.html">GitHub Actions <mark>deployment pipeline</mark> failing on staging</a></div>
+              <div style="font-size:11px;color:#94A3B8;">Submitted by Alex Johnson · 5 Mar 2026</div>
+            </div>
+            <span class="badge badge-green">Resolved</span>
+          </div>
+          <div class="ticket-row">
+            <span class="ticket-id">#AX-2744</span>
+            <div style="flex:1;">
+              <div style="font-size:13px;font-weight:500;"><a href="it-help.html">OIDC token expiry in <mark>deployment</mark> workflow</a></div>
+              <div style="font-size:11px;color:#94A3B8;">Submitted by Jordan Rivera · 21 Feb 2026</div>
+            </div>
+            <span class="badge badge-green">Resolved</span>
+          </div>
+          <div class="ticket-row">
+            <span class="ticket-id">#AX-2698</span>
+            <div style="flex:1;">
+              <div style="font-size:13px;font-weight:500;"><a href="it-help.html"><mark>Pipeline</mark> permission denied on production AWS role</a></div>
+              <div style="font-size:11px;color:#94A3B8;">Submitted by Lisa Kim · 9 Feb 2026</div>
+            </div>
+            <span class="badge badge-amber">Open</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align:center;margin-top:12px;">
+        <button class="btn btn-secondary">Load more results</button>
+      </div>
+    </div>
+
+    <!-- Right panel -->
+    <div>
+      <div class="card" style="margin-bottom:16px;">
+        <div style="font-size:13px;font-weight:700;margin-bottom:10px;">💡 Did you mean?</div>
+        <div class="suggestion-item">🔍 deployment pipeline config</div>
+        <div class="suggestion-item">🔍 CD pipeline GitHub Actions</div>
+        <div class="suggestion-item">🔍 deploy to production</div>
+        <div class="suggestion-item">🔍 pipeline troubleshooting</div>
+      </div>
+
+      <div class="card" style="margin-bottom:16px;">
+        <div style="font-size:13px;font-weight:700;margin-bottom:10px;">🕐 Recent searches</div>
+        <div class="recent-search">
+          <span>🔍</span> kubernetes ingress config
+          <span style="margin-left:auto;font-size:10px;cursor:pointer;color:#94A3B8;">✕</span>
+        </div>
+        <div class="recent-search">
+          <span>🔍</span> onboarding checklist
+          <span style="margin-left:auto;font-size:10px;cursor:pointer;color:#94A3B8;">✕</span>
+        </div>
+        <div class="recent-search">
+          <span>🔍</span> information security policy
+          <span style="margin-left:auto;font-size:10px;cursor:pointer;color:#94A3B8;">✕</span>
+        </div>
+        <div class="recent-search">
+          <span>🔍</span> jordan rivera contact
+          <span style="margin-left:auto;font-size:10px;cursor:pointer;color:#94A3B8;">✕</span>
+        </div>
+        <div class="recent-search">
+          <span>🔍</span> ADR gateway rate limiting
+          <span style="margin-left:auto;font-size:10px;cursor:pointer;color:#94A3B8;">✕</span>
+        </div>
+        <div style="margin-top:8px;font-size:11px;"><a href="#" style="color:#64748B;">Clear all recent searches</a></div>
+      </div>
+
+      <div class="card">
+        <div style="font-size:13px;font-weight:700;margin-bottom:10px;">🔗 Browse sections</div>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <a href="knowledge-article.html" style="font-size:12px;color:#2563EB;padding:6px 0;border-bottom:1px solid #E2E8F0;">📚 Knowledge Base — DevOps</a>
+          <a href="project.html" style="font-size:12px;color:#2563EB;padding:6px 0;border-bottom:1px solid #E2E8F0;">📊 Projects directory</a>
+          <a href="profile.html" style="font-size:12px;color:#2563EB;padding:6px 0;border-bottom:1px solid #E2E8F0;">👥 People &amp; directory</a>
+          <a href="it-help.html" style="font-size:12px;color:#2563EB;padding:6px 0;">💻 IT Help &amp; tickets</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+<script src="_nav.js"></script>
+<script>
+  document.querySelectorAll('.scope-tab').forEach(tab => {
+    tab.addEventListener('click', function() {
+      document.querySelectorAll('.scope-tab').forEach(t => t.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Onboarding — Axiom Tech Intranet</title>
+  <link rel="stylesheet" href="_styles.css" />
+  <style>
+    .onboarding-hero {
+      background: linear-gradient(135deg, #4338CA 0%, #7C3AED 100%);
+      border-radius: 12px;
+      padding: 28px 32px;
+      color: #fff;
+      margin-bottom: 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .oh-greeting { font-size: 26px; font-weight: 700; margin-bottom: 4px; }
+    .oh-sub { font-size: 14px; opacity: 0.85; line-height: 1.5; }
+    .oh-avatar { width: 70px; height: 70px; border-radius: 50%; background: rgba(255,255,255,0.2); display: flex; align-items:center; justify-content:center; font-size: 28px; font-weight: 700; flex-shrink: 0; border: 3px solid rgba(255,255,255,0.4); }
+
+    .progress-card {
+      background: #fff; border: 1px solid #E2E8F0; border-radius: 10px; padding: 16px 20px;
+      margin-bottom: 20px;
+    }
+    .progress-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .progress-label { font-size: 14px; font-weight: 600; }
+    .progress-pct { font-size: 20px; font-weight: 700; color: #7C3AED; }
+    .progress-sub { font-size: 12px; color: #64748B; margin-top: 4px; }
+
+    /* Task board */
+    .task-board { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 28px; }
+    .task-column { background: #fff; border: 1px solid #E2E8F0; border-radius: 10px; overflow: hidden; }
+    .task-col-header { padding: 12px 16px; font-size: 13px; font-weight: 700; }
+    .task-col-header.it-col { background: #D1FAE5; color: #065F46; }
+    .task-col-header.hr-col { background: #DBEAFE; color: #1E40AF; }
+    .task-col-header.me-col { background: #EDE9FE; color: #5B21B6; }
+    .task-col-body { padding: 8px; }
+    .task-item {
+      display: flex; align-items: flex-start; gap: 8px;
+      padding: 8px 8px;
+      border-radius: 6px; margin-bottom: 4px;
+      font-size: 12px;
+    }
+    .task-item:hover { background: #F8FAFC; }
+    .task-item .ti-icon { font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+    .task-item .ti-name { font-size: 12px; font-weight: 500; color: #0F172A; line-height: 1.3; }
+    .task-item .ti-due { font-size: 10px; color: #94A3B8; margin-top: 2px; }
+    .task-item.done .ti-name { color: #94A3B8; text-decoration: line-through; }
+    .task-item.inprog { background: #FFFBEB; }
+    .task-col-footer { padding: 8px 12px; border-top: 1px solid #E2E8F0; font-size: 11px; }
+    .task-col-footer .done-count { color: #10B981; font-weight: 600; }
+
+    /* Milestones */
+    .milestone-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 28px; }
+    .milestone-card {
+      border: 1px solid #E2E8F0; border-radius: 10px; padding: 16px;
+      background: #fff; position: relative; overflow: hidden;
+    }
+    .milestone-card.active {
+      border-color: #7C3AED;
+      box-shadow: 0 0 0 2px rgba(124,58,237,0.15);
+    }
+    .milestone-card.active::before {
+      content: 'Current';
+      position: absolute; top: 10px; right: 10px;
+      background: #7C3AED; color: #fff;
+      font-size: 9px; font-weight: 700; padding: 2px 6px; border-radius: 4px;
+    }
+    .milestone-number { font-size: 32px; font-weight: 800; color: #E2E8F0; margin-bottom: 4px; }
+    .milestone-card.active .milestone-number { color: #DDD6FE; }
+    .milestone-title { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+    .milestone-date { font-size: 11px; color: #94A3B8; margin-bottom: 8px; }
+    .milestone-desc { font-size: 12px; color: #64748B; line-height: 1.5; }
+
+    /* Your team */
+    .team-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 28px; }
+    .team-person-card {
+      border: 1px solid #E2E8F0; border-radius: 8px; padding: 12px;
+      background: #fff; display: flex; align-items: center; gap: 10px;
+    }
+    .tp-info { flex: 1; }
+    .tp-name { font-size: 13px; font-weight: 600; }
+    .tp-role { font-size: 11px; color: #64748B; }
+
+    /* Quick links */
+    .quick-links-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .ql-card {
+      border: 1px solid #E2E8F0; border-radius: 8px; padding: 14px;
+      background: #fff; text-align: center; text-decoration: none; color: #0F172A;
+      transition: box-shadow 0.15s, border-color 0.15s;
+    }
+    .ql-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.08); border-color: #7C3AED; text-decoration: none; }
+    .ql-icon { font-size: 24px; margin-bottom: 6px; display: block; }
+    .ql-label { font-size: 12px; font-weight: 600; }
+  </style>
+</head>
+<body>
+
+  <!-- Hero -->
+  <div class="onboarding-hero">
+    <div>
+      <div class="oh-greeting">Welcome to Axiom, Sam! 🎉</div>
+      <div class="oh-sub">You're on <strong>Day 3</strong> of your onboarding journey.<br />You're doing great — keep going!</div>
+      <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+        <span style="background:rgba(255,255,255,0.15);border-radius:100px;padding:4px 12px;font-size:11px;">🏢 Platform Engineering</span>
+        <span style="background:rgba(255,255,255,0.15);border-radius:100px;padding:4px 12px;font-size:11px;">📅 Start date: 9 March 2026</span>
+        <span style="background:rgba(255,255,255,0.15);border-radius:100px;padding:4px 12px;font-size:11px;">👤 Manager: Alex Johnson</span>
+      </div>
+    </div>
+    <div class="oh-avatar">SP</div>
+  </div>
+
+  <!-- Progress Bar -->
+  <div class="progress-card">
+    <div class="progress-header">
+      <div>
+        <div class="progress-label">Onboarding Progress</div>
+        <div class="progress-sub">12 of 30 tasks complete · Day 3 of 90</div>
+      </div>
+      <div class="progress-pct">40%</div>
+    </div>
+    <div class="progress-bar-wrap" style="height:10px;">
+      <div class="progress-bar-fill" style="width:40%;background:linear-gradient(90deg,#7C3AED,#4338CA);"></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;margin-top:6px;font-size:11px;color:#94A3B8;">
+      <span>Day 1</span>
+      <span>Day 30</span>
+      <span>Day 60</span>
+      <span>Day 90</span>
+    </div>
+  </div>
+
+  <!-- Task Board -->
+  <div style="margin-bottom:10px;">
+    <div class="section-title">Onboarding tasks by team</div>
+    <div style="font-size:12px;color:#64748B;">Tasks are assigned to the right people — you'll be notified when something needs your attention</div>
+  </div>
+  <div class="task-board">
+
+    <!-- IT Setup -->
+    <div class="task-column">
+      <div class="task-col-header it-col">💻 IT Setup <span style="font-weight:400;font-size:11px;">(Jordan Rivera)</span></div>
+      <div class="task-col-body">
+        <div class="task-item done">
+          <span class="ti-icon">✅</span>
+          <div>
+            <div class="ti-name">Laptop provisioned &amp; shipped</div>
+            <div class="ti-due">Completed 7 Mar</div>
+          </div>
+        </div>
+        <div class="task-item done">
+          <span class="ti-icon">✅</span>
+          <div>
+            <div class="ti-name">Corporate email activated</div>
+            <div class="ti-due">Completed 8 Mar</div>
+          </div>
+        </div>
+        <div class="task-item done">
+          <span class="ti-icon">✅</span>
+          <div>
+            <div class="ti-name">Slack workspace access</div>
+            <div class="ti-due">Completed 9 Mar</div>
+          </div>
+        </div>
+        <div class="task-item inprog">
+          <span class="ti-icon">🔄</span>
+          <div>
+            <div class="ti-name">VPN access configured</div>
+            <div class="ti-due">In progress · Due 11 Mar</div>
+          </div>
+        </div>
+        <div class="task-item">
+          <span class="ti-icon">⏳</span>
+          <div>
+            <div class="ti-name">Hardware peripherals (mouse, keyboard)</div>
+            <div class="ti-due">Pending · Due 14 Mar</div>
+          </div>
+        </div>
+      </div>
+      <div class="task-col-footer"><span class="done-count">3/5 complete</span> · 1 in progress</div>
+    </div>
+
+    <!-- HR & Admin -->
+    <div class="task-column">
+      <div class="task-col-header hr-col">📋 HR &amp; Admin <span style="font-weight:400;font-size:11px;">(Claire Fontaine)</span></div>
+      <div class="task-col-body">
+        <div class="task-item done">
+          <span class="ti-icon">✅</span>
+          <div>
+            <div class="ti-name">Contract signed &amp; returned</div>
+            <div class="ti-due">Completed 28 Feb</div>
+          </div>
+        </div>
+        <div class="task-item done">
+          <span class="ti-icon">✅</span>
+          <div>
+            <div class="ti-name">Benefits enrolment form submitted</div>
+            <div class="ti-due">Completed 9 Mar</div>
+          </div>
+        </div>
+        <div class="task-item inprog">
+          <span class="ti-icon">🔄</span>
+          <div>
+            <div class="ti-name">ID badge photo &amp; issue</div>
+            <div class="ti-due">In progress · Due 12 Mar</div>
+          </div>
+        </div>
+        <div class="task-item">
+          <span class="ti-icon">⏳</span>
+          <div>
+            <div class="ti-name">Payroll setup confirmed</div>
+            <div class="ti-due">Pending · Due 15 Mar</div>
+          </div>
+        </div>
+      </div>
+      <div class="task-col-footer"><span class="done-count">2/4 complete</span> · 1 in progress</div>
+    </div>
+
+    <!-- Your Actions -->
+    <div class="task-column">
+      <div class="task-col-header me-col">🙋 Your Actions <span style="font-weight:400;font-size:11px;">(Sam Patel)</span></div>
+      <div class="task-col-body">
+        <div class="task-item done">
+          <span class="ti-icon">✅</span>
+          <div>
+            <div class="ti-name">Meet your manager (Alex Johnson)</div>
+            <div class="ti-due">Completed 9 Mar</div>
+          </div>
+        </div>
+        <div class="task-item done">
+          <span class="ti-icon">✅</span>
+          <div>
+            <div class="ti-name">Team introduction call — Platform Eng</div>
+            <div class="ti-due">Completed 10 Mar</div>
+          </div>
+        </div>
+        <div class="task-item done">
+          <span class="ti-icon">✅</span>
+          <div>
+            <div class="ti-name">Read the Engineering Handbook</div>
+            <div class="ti-due">Completed 10 Mar</div>
+          </div>
+        </div>
+        <div class="task-item inprog">
+          <span class="ti-icon">🔄</span>
+          <div>
+            <div class="ti-name">Complete security awareness training</div>
+            <div class="ti-due">In progress · Due 14 Mar</div>
+          </div>
+        </div>
+        <div class="task-item">
+          <span class="ti-icon">⏳</span>
+          <div>
+            <div class="ti-name">Set up local dev environment</div>
+            <div class="ti-due">Pending · Due 14 Mar</div>
+          </div>
+        </div>
+      </div>
+      <div class="task-col-footer"><span class="done-count">3/5 complete</span> · 1 in progress</div>
+    </div>
+  </div>
+
+  <!-- 30/60/90 Day Milestones -->
+  <div class="section-title" style="margin-bottom:12px;">30 / 60 / 90 Day Milestones</div>
+  <div class="milestone-grid">
+    <div class="milestone-card active">
+      <div class="milestone-number">30</div>
+      <div class="milestone-title">First month: Foundation</div>
+      <div class="milestone-date">Target: 8 April 2026</div>
+      <div class="milestone-desc">
+        Complete IT setup, understand team goals and processes, complete mandatory training, attend all team ceremonies, and ship your first small contribution to the codebase.
+      </div>
+      <div style="margin-top:10px;">
+        <div class="progress-bar-wrap" style="height:5px;">
+          <div class="progress-bar-fill" style="width:40%;background:#7C3AED;"></div>
+        </div>
+        <div style="font-size:10px;color:#94A3B8;margin-top:4px;">40% of Day 30 tasks complete</div>
+      </div>
+    </div>
+    <div class="milestone-card">
+      <div class="milestone-number">60</div>
+      <div class="milestone-title">Two months: Contribution</div>
+      <div class="milestone-date">Target: 8 May 2026</div>
+      <div class="milestone-desc">
+        Independently deliver a feature end-to-end, understand the full deployment pipeline, build cross-team relationships, and contribute to at least one knowledge base article.
+      </div>
+      <div style="margin-top:10px;">
+        <div class="progress-bar-wrap" style="height:5px;">
+          <div class="progress-bar-fill" style="width:0%;background:#94A3B8;"></div>
+        </div>
+        <div style="font-size:10px;color:#94A3B8;margin-top:4px;">Not yet started</div>
+      </div>
+    </div>
+    <div class="milestone-card">
+      <div class="milestone-number">90</div>
+      <div class="milestone-title">Three months: Independence</div>
+      <div class="milestone-date">Target: 8 June 2026</div>
+      <div class="milestone-desc">
+        Operate autonomously within the team, take ownership of a component or service area, complete a 90-day review with your manager, and set your first OKR targets.
+      </div>
+      <div style="margin-top:10px;">
+        <div class="progress-bar-wrap" style="height:5px;">
+          <div class="progress-bar-fill" style="width:0%;background:#94A3B8;"></div>
+        </div>
+        <div style="font-size:10px;color:#94A3B8;margin-top:4px;">Not yet started</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Your Team -->
+  <div style="display:grid;grid-template-columns:1fr 340px;gap:20px;margin-bottom:28px;">
+    <div>
+      <div class="section-title" style="margin-bottom:12px;">Your Team — Platform Engineering</div>
+      <div class="team-grid">
+        <div class="team-person-card">
+          <div style="position:relative;">
+            <div class="avatar avatar-md av-blue">AJ</div>
+            <div class="status-dot online" style="position:absolute;bottom:0;right:0;"></div>
+          </div>
+          <div class="tp-info">
+            <div class="tp-name"><a href="profile.html">Alex Johnson</a></div>
+            <div class="tp-role">Senior Backend Engineer · Your manager</div>
+          </div>
+          <button class="btn btn-secondary btn-sm" onclick="alert('Booking call with Alex Johnson...')">Book call</button>
+        </div>
+        <div class="team-person-card">
+          <div style="position:relative;">
+            <div class="avatar avatar-md av-teal">JR</div>
+            <div class="status-dot online" style="position:absolute;bottom:0;right:0;"></div>
+          </div>
+          <div class="tp-info">
+            <div class="tp-name"><a href="profile.html">Jordan Rivera</a></div>
+            <div class="tp-role">DevOps Lead</div>
+          </div>
+          <button class="btn btn-secondary btn-sm" onclick="alert('Booking intro call with Jordan...')">Book call</button>
+        </div>
+        <div class="team-person-card">
+          <div style="position:relative;">
+            <div class="avatar avatar-md av-pink">LK</div>
+            <div class="status-dot busy" style="position:absolute;bottom:0;right:0;"></div>
+          </div>
+          <div class="tp-info">
+            <div class="tp-name"><a href="#">Lisa Kim</a></div>
+            <div class="tp-role">Backend Engineer</div>
+          </div>
+          <button class="btn btn-secondary btn-sm" onclick="alert('Booking intro call with Lisa...')">Book call</button>
+        </div>
+        <div class="team-person-card">
+          <div style="position:relative;">
+            <div class="avatar avatar-md av-orange">MO</div>
+            <div class="status-dot away" style="position:absolute;bottom:0;right:0;"></div>
+          </div>
+          <div class="tp-info">
+            <div class="tp-name"><a href="#">Marcus Okafor</a></div>
+            <div class="tp-role">Senior PM · Delivery</div>
+          </div>
+          <button class="btn btn-secondary btn-sm" onclick="alert('Booking intro call with Marcus...')">Book call</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Your buddy -->
+    <div class="card">
+      <div class="card-title" style="margin-bottom:12px;">🤝 Your Onboarding Buddy</div>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+        <div class="avatar avatar-md av-indigo">LK</div>
+        <div>
+          <div style="font-size:14px;font-weight:700;">Lisa Kim</div>
+          <div style="font-size:12px;color:#64748B;">Backend Engineer · 2 years at Axiom</div>
+          <div style="display:flex;align-items:center;gap:4px;margin-top:3px;font-size:11px;color:#F59E0B;">
+            <span class="status-dot busy" style="border:none;"></span> In a meeting until 14:00
+          </div>
+        </div>
+      </div>
+      <div style="font-size:12px;color:#64748B;margin-bottom:12px;">Lisa is your go-to person for day-to-day questions. She'll check in with you each day this week.</div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-primary btn-sm">💬 Message Lisa</button>
+        <button class="btn btn-secondary btn-sm">📅 Book a chat</button>
+      </div>
+      <div style="margin-top:12px;padding-top:12px;border-top:1px solid #E2E8F0;">
+        <div style="font-size:11px;font-weight:600;color:#94A3B8;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px;">HR Contact</div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div class="avatar avatar-sm av-pink">CF</div>
+          <div>
+            <div style="font-size:12px;font-weight:600;">Claire Fontaine</div>
+            <div style="font-size:11px;color:#64748B;">HR Business Partner</div>
+          </div>
+          <a href="#" style="margin-left:auto;font-size:11px;color:#2563EB;">Message</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick links -->
+  <div class="section-title" style="margin-bottom:12px;">Essential reading &amp; quick links</div>
+  <div class="quick-links-grid">
+    <a href="knowledge-article.html" class="ql-card">
+      <span class="ql-icon">📖</span>
+      <div class="ql-label">Engineering Handbook</div>
+    </a>
+    <a href="#" class="ql-card">
+      <span class="ql-icon">⭐</span>
+      <div class="ql-label">Company Values</div>
+    </a>
+    <a href="it-help.html" class="ql-card">
+      <span class="ql-icon">💻</span>
+      <div class="ql-label">IT Help &amp; Support</div>
+    </a>
+    <a href="hr-policies.html" class="ql-card">
+      <span class="ql-icon">📋</span>
+      <div class="ql-label">HR Policies</div>
+    </a>
+  </div>
+
+  <!-- Week 1 check-in prompt -->
+  <div class="card mt-24" style="background:linear-gradient(135deg,#F0F9FF,#EDE9FE);border-color:#C4B5FD;">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <div style="font-size:28px;">💬</div>
+      <div style="flex:1;">
+        <div style="font-size:14px;font-weight:700;margin-bottom:3px;">End of week check-in</div>
+        <div style="font-size:12px;color:#64748B;">How's your first week going? Take 2 minutes to share how you're feeling — your feedback goes directly to your manager and HR.</div>
+      </div>
+      <button class="btn btn-primary" style="flex-shrink:0;">Start check-in →</button>
+    </div>
+  </div>
+
+<script src="_nav.js"></script>
+</body>
+</html>
