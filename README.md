@@ -1,6 +1,6 @@
 # Axiom Tech Intranet — UX Prototype
 
-A full UX research pipeline and functional 8-screen HTML prototype for an IT company intranet, built to facilitate discussion between the UX team and technical team ahead of development.
+AI-assisted UX research pipeline and functional 8-screen HTML prototype for an IT company intranet, built to facilitate discussion between the UX team and technical team ahead of development.
 
 ---
 
